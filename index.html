@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Spark Traits | Free Personality and Work Profile</title>
-<meta name="description" content="A free 12-minute personality and work profile built on the Big Five. See your five traits, what drives you at work, and your biggest growth edge.">
+<title>Spark Traits | Understand your team</title>
+<meta name="description" content="A 12-minute assessment built on the Big Five that shows how each person on your team decides, works with others and handles pressure, plus a view of the whole team.">
 <link rel="canonical" href="https://sparktraits.com/">
 <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
-<meta name="theme-color" content="#FFF8F1">
+<meta name="theme-color" content="#FFFFFF">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Spark Traits">
-<meta property="og:title" content="Spark Traits: find the traits that spark your best work">
-<meta property="og:description" content="A free 12-minute personality and work profile built on the Big Five.">
+<meta property="og:title" content="Spark Traits: understand the people you lead">
+<meta property="og:description" content="See how each person on your team decides, works with others and handles pressure.">
 <meta property="og:url" content="https://sparktraits.com/">
 <meta property="og:image" content="https://sparktraits.com/og-image.png?v=2">
 <meta property="og:image:width" content="1200">
@@ -275,85 +275,548 @@ th{font-family:var(--mono);font-weight:500;font-size:11px;letter-spacing:.08em;t
 }
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
+<style>
+  :root{
+    --paper:#FFFFFF;
+    --stone:#F3F4F6;
+    --ink:#13233A;
+    --ink-2:#2A3B53;
+    --slate:#5A6676;
+    --rule:#D9DDE3;
+    --spark:#E04E14;
+    --spark-text:#B83D0E;
+    --font:"Helvetica Neue", Helvetica, Arial, sans-serif;
+    --max:1180px;
+    --gut:clamp(20px, 4vw, 48px);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth; scroll-padding-top:80px}
+  #s-intro{font-family:var(--font); font-size:17px; line-height:1.55; color:var(--ink); margin-inline:calc(50% - 50vw)}
+  :focus-visible{outline:2px solid var(--spark); outline-offset:3px; border-radius:2px}
+  .x-wrap{max-width:var(--max); margin:0 auto; padding:0 var(--gut)}
+  :where(#s-intro) :is(h1,h2,h3,h4){font-family:var(--font); font-weight:500; letter-spacing:-0.02em; margin:0; text-wrap:balance}
+  :where(#s-intro) p{margin:0}
+
+  /* Logo */
+  .brand{display:flex; align-items:center; text-decoration:none}
+  .brand svg.logo{display:block; width:auto}
+  .sp-b,.sp-s{transform-box:fill-box; transform-origin:center}
+  .sp-b{animation:spb 6s cubic-bezier(.6,0,.2,1) infinite}
+  .sp-s{animation:sps 6s cubic-bezier(.6,0,.2,1) infinite}
+  @keyframes spb{0%,8%{transform:rotate(0)}28%,100%{transform:rotate(90deg)}}
+  @keyframes sps{0%,14%{transform:rotate(0) scale(1)}26%{transform:rotate(60deg) scale(1.35)}38%,100%{transform:rotate(180deg) scale(1)}}
+  #s-intro footer .sp-b, footer .sp-s{animation:none}
+
+  /* Hero band with the 4D lattice */
+  .x-hero{position:relative; overflow:hidden; min-height:clamp(640px, 86vh, 820px); display:flex; align-items:center; border-bottom:1px solid var(--rule)}
+  .x-hero canvas{position:absolute; inset:0; width:100%; height:100%; display:block; cursor:grab; touch-action:pan-y; -webkit-tap-highlight-color:transparent}
+  .x-hero canvas.grabbing{cursor:grabbing}
+  .x-hero canvas:focus-visible{outline:2px solid var(--spark); outline-offset:-2px}
+  .hero-fade{position:absolute; inset:0; pointer-events:none; background:linear-gradient(90deg, #fff 0%, #fff 30%, rgba(255,255,255,.88) 42%, rgba(255,255,255,0) 60%)}
+  .x-hero .x-wrap{position:relative; z-index:2; width:100%; pointer-events:none; padding-top:clamp(48px, 7vw, 88px); padding-bottom:clamp(48px, 7vw, 88px)}
+  .hero-copy{pointer-events:auto; max-width:600px}
+  .x-hero h1{font-size:clamp(42px, 6.2vw, 80px); line-height:1.02; letter-spacing:-0.035em; max-width:12ch}
+  .x-hero .x-lede{margin-top:28px; font-size:clamp(18px, 1.6vw, 21px); line-height:1.5; color:var(--ink-2); max-width:32em}
+  .x-hint{position:absolute; z-index:2; bottom:24px; left:0; right:0; pointer-events:none}
+  .x-hint p{text-align:right; font-size:13px; color:var(--slate)}
+
+  .x-start{margin-top:44px; max-width:580px; background:rgba(255,255,255,.86); -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px); border:1px solid var(--rule); border-radius:24px; padding:26px 26px 22px; box-shadow:0 30px 60px -40px rgba(19,35,58,.35)}
+  .x-start h2{font-size:19px; letter-spacing:-0.01em}
+  .x-start p.sub{color:var(--slate); font-size:15px; margin-top:4px}
+  .fields{display:grid; grid-template-columns:1fr 1fr auto; gap:12px; margin-top:20px; align-items:end}
+  label.x-f{display:block; font-size:13px; color:var(--slate); margin-bottom:6px}
+  #s-intro input, #s-intro textarea{width:100%; font:400 16px/1.4 var(--font); color:var(--ink); background:#fff; border:1px solid #CDD2D9; border-radius:12px; padding:14px 16px; transition:border-color .15s}
+  #s-intro input:hover, #s-intro textarea:hover{border-color:#B9C0CA}
+  #s-intro input:focus, #s-intro textarea:focus{outline:none; border-color:var(--ink); box-shadow:0 0 0 3px rgba(19,35,58,.12)}
+  #s-intro input[aria-invalid="true"], #s-intro textarea[aria-invalid="true"]{border-color:#A3302A}
+  .x-start .x-btn{height:50px}
+  .x-fine{font-size:13px; color:var(--slate); margin-top:12px}
+  .x-fine a{color:var(--ink); text-underline-offset:3px}
+  .x-err{font-size:13px; color:#A3302A; margin-top:8px}
+  .x-err:empty{display:none}
+
+  /* Team view instrument */
+  .sample{padding:clamp(72px, 9vw, 120px) 0 0}
+  .sample h2{font-size:clamp(34px, 4.4vw, 56px); line-height:1.05; letter-spacing:-0.035em; max-width:20ch}
+  .sample .x-intro{margin-top:16px; color:var(--ink-2); max-width:36em}
+  .instrument{margin-top:40px; border-top:1px solid var(--ink)}
+  .inst-head{display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap; padding:16px 0 4px; font-size:14px; color:var(--slate)}
+  .people{display:flex; gap:14px; flex-wrap:wrap}
+  .people span{display:inline-flex; align-items:center; gap:6px}
+  .x-chip{display:inline-grid; place-items:center; width:22px; height:22px; border-radius:50%; background:var(--ink); color:#fff; font-size:9.5px; font-weight:700; letter-spacing:.02em}
+  .avg-key{display:inline-flex; align-items:center; gap:8px}
+  .avg-key i{display:inline-block; width:2px; height:16px; background:var(--spark)}
+  .x-row{display:grid; grid-template-columns:210px 1fr 72px; gap:28px; align-items:center; padding:24px 0; border-bottom:1px solid var(--rule)}
+  .x-row .x-name{font-size:17px; font-weight:500; letter-spacing:-0.01em}
+  .x-track{position:relative; height:26px}
+  .x-track::before{content:""; position:absolute; left:0; right:0; top:50%; height:1px; background:#B9C0CA}
+  .x-ticks{position:absolute; inset:0; background:repeating-linear-gradient(to right, #B9C0CA 0 1px, transparent 1px calc(10% - .1px));
+      -webkit-mask:linear-gradient(#000 0 0) center/100% 8px no-repeat; mask:linear-gradient(#000 0 0) center/100% 8px no-repeat}
+  .x-ticks::after{content:""; position:absolute; right:0; top:0; bottom:0; width:1px; background:#B9C0CA}
+  .x-avg{position:absolute; top:-3px; bottom:-3px; left:var(--v); width:2px; margin-left:-1px; background:var(--spark)}
+  .x-p{position:absolute; top:50%; left:var(--v); width:24px; height:24px; margin:-12px 0 0 -12px; border-radius:50%; background:var(--ink); color:#fff; box-shadow:0 0 0 2px #fff; display:grid; place-items:center; font-size:9.5px; font-weight:700; letter-spacing:.02em; cursor:default}
+  .x-p:hover{z-index:3; background:var(--ink-2)}
+  .x-poles{display:flex; justify-content:space-between; gap:16px; font-size:13px; line-height:1.35; color:var(--slate); margin-top:8px}
+  .x-poles span{max-width:48%}
+  .x-poles span:last-child{text-align:right}
+  .x-score{text-align:right}
+  .x-score b{display:block; font-size:30px; font-weight:400; letter-spacing:-0.03em; line-height:1; font-variant-numeric:tabular-nums}
+  .x-score span{display:block; font-size:12px; color:var(--slate); margin-top:4px}
+  .js .x-p{left:0; opacity:0}
+  .js .x-avg{opacity:0}
+  .run .x-p{left:var(--v); opacity:1; transition:left 1.1s cubic-bezier(.2,.7,.1,1) var(--d), opacity .3s var(--d)}
+  .run .x-avg{opacity:1; transition:opacity .5s ease 1.2s}
+  .inst-foot{display:flex; justify-content:space-between; gap:24px; padding:14px 0 0; font-size:13px; color:var(--slate)}
+
+  /* Product shot: laptop frame around the team view */
+  .sample{text-align:center}
+  .sample h2, .sample .x-intro{margin-left:auto; margin-right:auto}
+  .device{margin:56px auto 0; max-width:1080px; will-change:transform; transform-origin:50% 0}
+  .device .screen-frame{background:#0E1828; border-radius:26px; padding:14px; box-shadow:0 60px 90px -50px rgba(19,35,58,.55)}
+  .device .x-screen{background:#fff; border-radius:14px; padding:clamp(18px, 3vw, 36px); text-align:left}
+  .device .base{height:16px; margin:0 -4%; background:linear-gradient(#E4E7EC, #B9C0CA); border-radius:0 0 18px 18px; position:relative}
+  .device .base::after{content:""; position:absolute; left:50%; top:0; width:16%; height:6px; margin-left:-8%; background:#A9B0BA; border-radius:0 0 8px 8px}
+  .device .instrument{margin-top:0}
+
+  /* Service tiles */
+  .tiles-head{text-align:center}
+  .tiles-head h2{font-size:clamp(34px, 4.4vw, 56px); line-height:1.05; letter-spacing:-0.035em; max-width:16ch; margin:0 auto}
+  .tiles-head p{margin:18px auto 0; color:var(--ink-2); max-width:34em; font-size:19px}
+  .tiles{display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:56px}
+  .tile{position:relative; overflow:hidden; background:var(--stone); border-radius:28px; height:640px; text-align:center; padding:56px 32px 0}
+  .tile.dark{background:var(--ink); color:#fff}
+  .tile.dark p{color:#C9D1DC}
+  .tile h3{font-size:clamp(28px, 2.8vw, 38px); letter-spacing:-0.03em; line-height:1.08}
+  .tile p{margin:12px auto 0; color:var(--ink-2); max-width:26em}
+  .tile .vis{position:absolute; left:0; right:0; bottom:0; display:flex; justify-content:center; will-change:transform}
+  .tile.x-wide{grid-column:1/-1; height:auto; text-align:left; padding:72px 64px; display:grid; grid-template-columns:1fr 1.1fr; gap:48px; align-items:center}
+  .tile.x-wide .copy{max-width:420px; position:relative; z-index:2}
+  .tile.x-wide p{margin-left:0}
+  .tile.x-wide .vis{position:relative; left:auto; right:auto; bottom:auto; justify-content:flex-end}
+
+  /* Phone */
+  .phone{width:280px; height:560px; background:#0E1828; border-radius:48px; padding:11px; box-shadow:0 50px 80px -40px rgba(19,35,58,.6); margin-bottom:-140px}
+  .phone .scr{height:100%; background:#fff; border-radius:38px; padding:54px 20px 20px; text-align:left; color:var(--ink); position:relative}
+  .phone .scr::before{content:""; position:absolute; top:14px; left:50%; width:84px; height:24px; margin-left:-42px; background:#0E1828; border-radius:20px}
+  .scr .who{font-size:13px; color:var(--slate)}
+  .scr .x-nm{font-size:22px; font-weight:500; letter-spacing:-0.02em; margin-top:2px}
+  .mini{margin-top:20px}
+  .mini div{display:grid; grid-template-columns:1fr 28px; gap:4px 10px; align-items:center; padding:10px 0; border-top:1px solid #E6E9ED; font-size:13px}
+  .mini b{font-weight:500; text-align:right; font-variant-numeric:tabular-nums}
+  .mini i{grid-column:1/-1; height:6px; border-radius:6px; background:#E6E9ED; position:relative; overflow:hidden}
+  .mini i::after{content:""; position:absolute; inset:0; right:auto; width:var(--v); background:var(--ink); border-radius:6px}
+
+  /* Paper cards */
+  .card{width:min(420px, 86%); background:#fff; color:var(--ink); border-radius:22px; padding:28px; text-align:left; box-shadow:0 40px 70px -40px rgba(19,35,58,.5); margin-bottom:48px}
+  .card .k{font-size:13px; color:var(--slate)}
+  .card h4{margin:4px 0 0; font-size:22px; font-weight:500; letter-spacing:-0.02em}
+  .card p.t{margin:12px 0 0; font-size:15px; color:var(--ink-2); max-width:none}
+  .habits{margin:18px 0 0; padding:0; list-style:none}
+  .habits li{display:grid; grid-template-columns:22px 1fr; gap:12px; padding:12px 0; border-top:1px solid #E6E9ED; font-size:15px}
+  .habits li::before{content:""; width:20px; height:20px; border-radius:50%; border:1.5px solid var(--ink); margin-top:1px}
+  .habits li.done::before{background:var(--ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5.5 10.5l3 3 6-7' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% no-repeat}
+  .slots{display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-top:18px}
+  .slots span{display:grid; place-items:center; height:44px; border-radius:980px; border:1px solid #CDD2D9; font-size:14px}
+  .slots span.x-on{background:var(--ink); color:#fff; border-color:var(--ink)}
+  .day{display:flex; justify-content:space-between; margin-top:18px; font-size:14px; color:var(--slate)}
+  .agree{margin:16px 0 0; padding:0; list-style:none; counter-reset:a}
+  .agree li{counter-increment:a; display:grid; grid-template-columns:28px 1fr; gap:10px; padding:12px 0; border-top:1px solid #E6E9ED; font-size:15px}
+  .agree li::before{content:counter(a); color:var(--spark-text); font-variant-numeric:tabular-nums}
+  .signed{display:flex; align-items:center; gap:6px; margin-top:16px; font-size:13px; color:var(--slate)}
+  .signed .x-chip{margin-right:-2px}
+
+  /* Wide tile: team bars */
+  .stack{width:520px; display:grid; gap:14px}
+  .stack .card{width:auto; margin:0; padding:20px 24px}
+  .stack .card:nth-child(2){margin-left:48px}
+  .stack .card:nth-child(3){margin-left:96px}
+  .who-row{display:flex; align-items:center; gap:12px}
+  .who-row .x-chip{width:34px; height:34px; font-size:12px; flex-shrink:0}
+  .who-row b{font-weight:500}
+  .who-row div span{display:block; font-size:13px; color:var(--slate)}
+  .x-tag{white-space:nowrap; margin-left:auto; font-size:13px; padding:6px 12px; border-radius:980px; background:var(--stone)}
+
+  .spec{display:grid; grid-template-columns:repeat(4,1fr); border-top:2px solid var(--ink); margin-top:clamp(72px, 9vw, 120px)}
+  .spec div{padding:22px 24px 0 0}
+  .spec div + div{padding-left:24px; border-left:1px solid var(--rule)}
+  .spec b{display:block; font-size:clamp(32px, 3.6vw, 44px); font-weight:400; letter-spacing:-0.035em; line-height:1}
+  .spec span{display:block; margin-top:8px; font-size:15px; color:var(--slate)}
+
+  /* Sections */
+  section.x-block{padding:clamp(80px, 10vw, 136px) 0}
+  .split{display:grid; grid-template-columns:5fr 7fr; gap:64px}
+  .split h2{font-size:clamp(30px, 3.6vw, 46px); line-height:1.08; letter-spacing:-0.03em; max-width:13ch}
+  .split .x-intro{margin-top:20px; color:var(--ink-2); max-width:30em}
+  .list{border-top:1px solid var(--ink)}
+  .item{display:grid; grid-template-columns:180px 1fr; gap:28px; padding:26px 0; border-bottom:1px solid var(--rule)}
+  .item h3{font-size:17px; letter-spacing:-0.01em}
+  .item p{color:var(--ink-2); max-width:36em}
+
+  .tinted{background:var(--stone)}
+  .x-steps{display:grid; grid-template-columns:repeat(3,1fr); margin-top:56px; border-top:1px solid var(--ink)}
+  .step{padding:28px 32px 0 0}
+  .step + .step{padding-left:32px; border-left:1px solid var(--rule)}
+  .step .x-n{font-size:15px; color:var(--spark-text); font-variant-numeric:tabular-nums}
+  .step h3{font-size:22px; margin-top:28px; letter-spacing:-0.02em}
+  .step p{margin-top:10px; color:var(--ink-2); max-width:24em}
+  .center-h{font-size:clamp(30px, 3.6vw, 46px); line-height:1.08; letter-spacing:-0.03em; max-width:18ch}
+
+  .x-band{background:var(--ink); color:#fff}
+  .x-band .split h2{color:#fff}
+  .x-band .x-intro{color:#C9D1DC}
+  .x-band .list{border-top-color:#fff}
+  .x-band .item{border-bottom-color:rgba(255,255,255,.16)}
+  .x-band .item p{color:#C9D1DC}
+  .x-band .actions{margin-top:36px; display:flex; gap:12px; flex-wrap:wrap}
+  .x-band .x-btn.x-light{background:#fff; color:var(--ink); border-color:#fff}
+  .x-band .x-btn.x-light:hover{background:#E8ECF1}
+
+  .contact-form{display:grid; grid-template-columns:1fr 1fr; gap:16px; background:var(--stone); border-radius:28px; padding:32px}
+  .contact-form .full{grid-column:1/-1}
+  #s-intro textarea{min-height:140px; resize:vertical}
+  .contact-form .x-btn{justify-self:start}
+  .x-status{font-size:15px; color:var(--ink-2); align-self:center}
+  .x-mail{margin-top:24px; font-size:15px; color:var(--slate)}
+  .x-mail a{color:var(--ink); text-underline-offset:3px}
+
+  #s-intro footer{border-top:1px solid var(--rule); padding:40px 0 56px; font-size:14px; color:var(--slate)}
+  #s-intro footer .x-wrap{display:grid; grid-template-columns:1fr auto; gap:24px 48px; align-items:start}
+  #s-intro footer nav{display:flex; gap:24px}
+  #s-intro footer nav a{text-decoration:none}
+  #s-intro footer nav a:hover{color:var(--ink)}
+  #s-intro footer .cite{grid-column:1/-1; font-size:13px; max-width:70em}
+
+  @media (max-width: 960px){
+    .tiles{grid-template-columns:1fr}
+    .tile.x-wide{grid-column:auto; height:auto; padding:56px 28px 0; text-align:center; display:block}
+    .tile.x-wide .copy{max-width:none}
+    .tile.x-wide p{margin-left:auto}
+    .tile.x-wide .vis{position:relative; right:auto; top:auto; justify-content:center; margin-top:40px; padding-bottom:40px}
+    .stack{width:100%; max-width:440px}
+    .stack .card:nth-child(2), .stack .card:nth-child(3){margin-left:0}
+    .tile{height:auto; padding:48px 24px 0}
+    .tile .vis{position:relative; margin-top:36px}
+    .phone{width:250px; height:500px; margin-bottom:-120px}
+    .card{width:100%; margin-bottom:28px}
+    .device .screen-frame{padding:8px; border-radius:18px}
+    .device .x-screen{border-radius:11px}
+    .x-hero{min-height:0}
+    .hero-fade{background:none}
+    .x-hint{display:none}
+    .split{grid-template-columns:1fr; gap:40px}
+    .x-row{grid-template-columns:1fr 64px; gap:10px 20px}
+    .x-row .x-name{grid-column:1/-1}
+    .x-steps{grid-template-columns:1fr}
+    .step, .step + .step{padding:28px 0 32px; border-left:0; border-bottom:1px solid var(--rule)}
+    .step h3{margin-top:12px}
+  }
+  @media (max-width: 720px){
+    .nav a:not(.x-btn){display:none}
+    .spec{grid-template-columns:1fr 1fr}
+    .spec div:nth-child(3){padding-left:0; border-left:0}
+    .spec div{padding-bottom:22px}
+    .item{grid-template-columns:1fr; gap:8px}
+    .fields, .contact-form{grid-template-columns:1fr}
+    .x-start .x-btn{width:100%}
+    .x-p{width:18px; height:18px; margin:-9px 0 0 -9px; font-size:7px}
+    .x-row{grid-template-columns:1fr auto; gap:8px 12px; padding:18px 0}
+    .x-row .x-name{grid-column:1; grid-row:1; align-self:center}
+    .x-score{grid-column:2; grid-row:1; display:flex; align-items:baseline; gap:6px}
+    .x-score b{font-size:22px}
+    .x-score span{margin-top:0}
+    .x-scale{grid-column:1/-1; grid-row:2}
+    .device .x-screen{padding:14px}
+    .inst-foot{flex-direction:column; gap:4px}
+    #s-intro footer .x-wrap{grid-template-columns:1fr}
+  }
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    .sp-b,.sp-s{animation:none}
+    .js .x-p{left:var(--v); opacity:1} .js .x-avg{opacity:1}
+    .run .x-p, .run .x-avg{transition:none}
+    [data-speed], [data-zoom], .x-hero canvas, .hero-copy{transform:none !important}
+  }
+
+  .x-btn{display:inline-flex; align-items:center; justify-content:center; height:46px; padding:0 24px; border:1px solid var(--ink); background:var(--ink); color:#fff; font:500 15px/1 var(--font); border-radius:980px; cursor:pointer; text-decoration:none; transition:background .15s; white-space:nowrap}
+  .x-btn:hover{background:var(--ink-2)}
+  .x-btn.x-ghost{background:transparent; color:#fff; border-color:rgba(255,255,255,.5)}
+  .x-btn.x-ghost:hover{background:rgba(255,255,255,.08)}
+  /* Site-wide palette: carries the new look into the test and report screens */
+  :root{--bg:#FFFFFF; --surface:#FFFFFF; --ink:#13233A; --muted:#5A6676; --line:#D9DDE3; --line-strong:#9AA3AF; --warm:#F3F4F6; --glow:#E9ECF0; --accent:#E04E14; --accent-deep:#B83D0E}
+  .bar .mark svg.logo{width:auto; height:30px}
+  .bar .nav{gap:28px}
+  .bar .nav a:not(.btn){font-size:15px; color:var(--ink-2)}
+  .bar .nav a:not(.btn):hover{color:var(--ink)}
+  .bar .nav .btn{background:var(--ink); color:#fff; border:1px solid var(--ink); border-radius:980px; padding:10px 18px; font-size:14px; font-weight:500; box-shadow:none}
+  .bar .nav .btn:hover{background:var(--ink-2)}
+  .x-linkbtn{font:inherit; color:var(--ink); background:none; border:0; padding:0; text-decoration:underline; text-underline-offset:3px; cursor:pointer}
+  #s-intro .x-ok{font-size:15px; color:var(--ink-2); align-self:center; margin:0}
+  #s-intro .x-legacy{display:none}
+  @media (max-width: 720px){ .bar .nav a:not(.btn){display:none} }
+</style>
 <div class="wrap" id="top">
 <header class="bar">
-<a class="mark" href="#top" id="homeLink" aria-label="Spark Traits home">
-<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2c1.2 7.6 6.4 12.8 14 14-7.6 1.2-12.8 6.4-14 14-1.2-7.6-6.4-12.8-14-14 7.6-1.2 12.8-6.4 14-14Z" fill="var(--accent)"/><path transform="translate(21.7 0.7) scale(.3)" d="M16 2c1.2 7.6 6.4 12.8 14 14-7.6 1.2-12.8 6.4-14 14-1.2-7.6-6.4-12.8-14-14 7.6-1.2 12.8-6.4 14-14Z" fill="#FF7A33"/></svg>
-<span id="brand"><b>Spark</b> Traits</span>
-</a>
-<nav class="nav" id="nav" aria-label="Main"><a href="#about" class="hide-sm">About</a><a href="#contact">Contact</a><a class="btn accent" href="#top" id="navStart">Take the test</a></nav>
+<a class="mark" href="#top" id="homeLink" aria-label="Spark Traits home"><svg class="logo" viewBox="0 -948 6618 1158" height="30" role="img" aria-label="Spark Traits"><g transform="translate(0 -935.9) scale(41.207)"><path class="sp-b" d="M14.000 2.500C14.850 9.600 18.400 13.150 25.500 14.000C18.400 14.850 14.850 18.400 14.000 25.500C13.150 18.400 9.600 14.850 2.500 14.000C9.600 13.150 13.150 9.600 14.000 2.500Z" fill="#E04E14"/><path class="sp-s" d="M24.400 0.200C24.651 2.299 25.701 3.349 27.800 3.600C25.701 3.851 24.651 4.901 24.400 7.000C24.149 4.901 23.099 3.851 21.000 3.600C23.099 3.349 24.149 2.299 24.400 0.200Z" fill="#E04E14"/></g><g transform="translate(1340 0)" fill="#1E130E"><path d="M607 -507C606 -658 505 -741 321 -741C146 -741 45 -659 45 -517C45 -404 102 -349 250 -321L352 -301C452 -282 489 -254 489 -195C489 -134 433 -97 342 -97C240 -97 183 -140 178 -218H32C41 -62 148 23 334 23C522 23 633 -64 633 -213C633 -328 575 -388 440 -414L326 -436C219 -457 188 -478 188 -531C188 -586 236 -621 314 -621C409 -621 462 -581 467 -507Z M847 -540H707V218H847V-64C881 -4 929 24 997 24C1127 24 1223 -98 1223 -262C1223 -338 1201 -414 1165 -464C1129 -515 1062 -549 997 -549C929 -549 881 -520 847 -460ZM965 -432C1036 -432 1083 -364 1083 -260C1083 -161 1035 -93 965 -93C894 -93 847 -161 847 -262C847 -364 894 -432 965 -432Z M1766 -17C1742 -40 1734 -56 1734 -83V-383C1734 -493 1659 -549 1513 -549C1367 -549 1291 -487 1282 -362H1417C1424 -418 1447 -436 1516 -436C1570 -436 1597 -418 1597 -382C1597 -364 1588 -349 1573 -340C1554 -330 1554 -330 1485 -319L1429 -309C1322 -291 1270 -236 1270 -139C1270 -42 1335 23 1434 23C1494 23 1548 -2 1598 -54C1598 -26 1601 -16 1614 0H1766ZM1597 -217C1597 -136 1557 -90 1486 -90C1439 -90 1410 -115 1410 -155C1410 -197 1432 -217 1490 -229L1538 -238C1575 -245 1581 -247 1597 -255Z M1843 -540V0H1983V-287C1983 -369 2024 -410 2106 -410C2121 -410 2131 -409 2150 -406V-548C2142 -549 2139 -549 2133 -549C2069 -549 2014 -507 1983 -434V-540Z M2344 -330V-729H2204V0H2344V-177L2400 -238L2529 0H2693L2496 -336L2680 -540H2521Z"/><path d="M3277.4 -647H3516.4V-729H2944.4V-647H3184.4V0H3277.4Z M3535.4 -524V0H3619.4V-272C3620.4 -398 3672.4 -454 3787.4 -451V-536C3773.4 -538 3765.4 -539 3755.4 -539C3701.4 -539 3660.4 -507 3612.4 -429V-524Z M4310.4 -49C4301.4 -47 4297.4 -47 4292.4 -47C4263.4 -47 4247.4 -62 4247.4 -88V-396C4247.4 -489 4179.4 -539 4050.4 -539C3973.4 -539 3912.4 -517 3876.4 -478C3852.4 -451 3842.4 -421 3840.4 -369H3924.4C3931.4 -433 3969.4 -462 4047.4 -462C4123.4 -462 4164.4 -434 4164.4 -384V-362C4163.4 -326 4145.4 -313 4077.4 -304C3959.4 -289 3941.4 -285 3909.4 -272C3848.4 -246 3817.4 -200 3817.4 -132C3817.4 -37 3883.4 23 3989.4 23C4055.4 23 4108.4 0 4167.4 -54C4173.4 0 4199.4 23 4253.4 23C4271.4 23 4282.4 21 4310.4 14ZM4164.4 -165C4164.4 -137 4156.4 -120 4131.4 -97C4097.4 -66 4056.4 -50 4007.4 -50C3942.4 -50 3904.4 -81 3904.4 -134C3904.4 -189 3940.4 -217 4030.4 -230C4119.4 -242 4136.4 -246 4164.4 -259Z M4463.4 -524H4380.4V0H4463.4ZM4463.4 -729H4379.4V-624H4463.4Z M4771.4 -524H4685.4V-668H4602.4V-524H4531.4V-456H4602.4V-60C4602.4 -6 4638.4 23 4703.4 23C4725.4 23 4743.4 21 4771.4 16V-54C4759.4 -51 4748.4 -50 4731.4 -50C4695.4 -50 4685.4 -60 4685.4 -97V-456H4771.4Z M5215.4 -378C5214.4 -481 5146.4 -539 5025.4 -539C4903.4 -539 4824.4 -476 4824.4 -379C4824.4 -297 4866.4 -258 4990.4 -228L5068.4 -209C5126.4 -195 5149.4 -174 5149.4 -137C5149.4 -87 5100.4 -54 5027.4 -54C4982.4 -54 4944.4 -67 4923.4 -89C4910.4 -104 4904.4 -119 4899.4 -156H4811.4C4815.4 -35 4883.4 23 5020.4 23C5152.4 23 5236.4 -42 5236.4 -143C5236.4 -221 5192.4 -264 5088.4 -289L5008.4 -308C4940.4 -324 4911.4 -346 4911.4 -383C4911.4 -432 4954.4 -462 5022.4 -462C5089.4 -462 5125.4 -433 5127.4 -378Z"/></g></svg></a>
+<nav class="nav" id="nav" aria-label="Main"><a href="#report">What you get</a><a href="#uses">Use cases</a><a href="#method">Method</a><a href="#contact">Contact</a><a class="btn" href="#top" id="navStart">Begin assessment</a></nav>
 <div class="chapters" id="chapters" hidden aria-hidden="true"><span><i></i></span><span><i></i></span><span><i></i></span><span><i></i></span></div>
 </header>
 <!-- INTRO -->
 <main id="s-intro" class="screen">
-<div class="intro">
-<div>
-<p class="mono">Free personality &amp; work profile</p>
-<h1>Find the traits that <em>spark</em> your best work.</h1>
-<p class="lede">Sixty short statements. Answer with your first instinct, and you'll get a personal profile of your traits, what drives you, and where you can grow.</p>
-<ul class="facts">
-<li><b>60</b><span>statements</span></li>
-<li><b>12</b><span>minutes</span></li>
-<li><b>5</b><span>core traits</span></li>
-<li><b>5</b><span>work drivers</span></li>
-</ul>
-<form class="start" id="startForm" novalidate>
-<label for="nameIn" class="mono" style="position:absolute;left:-9999px">First name</label>
-<input class="field" id="nameIn" autocomplete="given-name" placeholder="First name" required maxlength="40">
-<label for="lastIn" class="mono" style="position:absolute;left:-9999px">Last name</label>
-<input class="field" id="lastIn" autocomplete="family-name" placeholder="Last name" required maxlength="60">
-<p class="err wide" id="sErr" role="alert"></p>
-<div class="go wide"><button class="btn accent" type="submit">Begin</button></div>
-<p class="fine wide" id="teamNote" hidden></p>
-</form>
-<p class="resume" id="resume" hidden>You have a test in progress. <button type="button" id="resumeBtn">Pick up where you left off</button></p>
-<p class="trust"><span>No account needed</span><span>Free snapshot in 12 minutes</span><span>Private by default</span></p>
-</div>
-<div class="herovis"><div class="portrait heroart"><canvas id="cIntro" aria-label="Interactive sample personality profile"></canvas><div class="chips" id="chips" aria-hidden="true"></div></div><div class="herometa"><span class="chip-type"><small id="chipLbl">Sample profile</small><b id="chipType"></b></span><p class="hint" id="heroHint">Drag a colored dot to reshape it. Tap anywhere for a ripple.</p></div></div>
-</div>
-<section class="how" aria-label="How it works">
-<div class="howstep"><span class="hn">1</span><h3>Answer 60 statements</h3><p>Rate how well each one describes you. Go with your first instinct; there are no right answers.</p></div>
-<div class="howstep"><span class="hn">2</span><h3>Watch your profile form</h3><p>Your portrait redraws with every answer, so you can see your traits take shape as you go.</p></div>
-<div class="howstep"><span class="hn">3</span><h3>Get your full report</h3><p>Your five traits, what drives you at work, your biggest growth edge and what to do next.</p></div>
-</section>
-<section class="about anchor" id="about" aria-labelledby="aboutTitle">
-<div>
-<p class="mono">About Spark Traits</p>
-<h2 id="aboutTitle">Your personality has <em>a shape.</em></h2>
-<p class="lead">Spark Traits started with a simple idea. A personality test should be free, honest about the science, and useful on Monday morning. So we built one.</p>
-</div>
-<div class="pillars">
-<div class="pillar"><i style="background:var(--b-o)"></i><div><h3>Built on real science</h3><p>The Big Five is the most researched model of personality. Our statements come from the public-domain IPIP item set, and we explain exactly what your scores mean.</p></div></div>
-<div class="pillar"><i style="background:var(--b-c)"></i><div><h3>Scored on scales</h3><p>You get a score from 0 to 100 on each trait, so two "introverts" no longer look the same. Every end of every scale has real strengths.</p></div></div>
-<div class="pillar"><i style="background:var(--b-e)"></i><div><h3>Results you can act on</h3><p>Every report ends with your growth edge, three habits to try this week, and an offer to talk it through with a person.</p></div></div>
-</div>
-</section>
-<section class="contact anchor" id="contact" aria-labelledby="contactTitle">
-<div>
-<p class="mono">Contact</p>
-<h2 id="contactTitle">Let's <em>talk.</em></h2>
-<p class="lead">Questions about your results, a debrief for your team, or a partnership idea. Send a note and a real person will reply.</p>
-<a class="mail" href="mailto:hello@sparktraits.com">hello@sparktraits.com</a>
-<ul>
-<li><b>Free debrief.</b> 30 minutes on your own profile.</li>
-<li><b>Teams.</b> Profiles and a workshop for your whole team.</li>
-<li><b>Everything else.</b> We read every message.</li>
-</ul>
-</div>
-<form class="cform" id="contactForm" novalidate>
-<label class="mono" for="cName">Name</label>
-<input class="field" id="cName" autocomplete="name" required maxlength="80">
-<label class="mono" for="cEmail">Email</label>
-<input class="field" id="cEmail" type="email" autocomplete="email" required maxlength="120">
-<label class="mono" for="cMsg">How can we help?</label>
-<textarea class="field" id="cMsg" required maxlength="2000"></textarea>
-<div style="position:absolute;left:-9999px" aria-hidden="true"><label for="cWebsite">Website</label><input id="cWebsite" tabindex="-1" autocomplete="off"></div>
-<p class="err" id="cErr" role="alert"></p>
-<button class="btn accent" type="submit" id="cBtn">Send message</button>
-<p class="ok" id="cOk" hidden></p>
-</form>
-</section>
-<footer class="sitefoot"><span class="mark" style="font-size:18px"><b>Spark</b> Traits</span><span>&copy; 2026 Spark Traits &middot; <a href="#about">About</a> &middot; <a href="#contact">Contact</a> &middot; <a href="/privacy.html">Privacy</a></span><p class="footnote">Built on the public-domain IPIP Big-Five Factor Markers (Goldberg, 1992), the most widely researched framework for personality, plus a short work-drivers scale of our own.</p></footer>
+
+  <section class="x-hero">
+    <canvas id="matrix" tabindex="0" role="img" aria-label="A four-dimensional lattice of points. Drag, or use the arrow keys, to rotate it."></canvas>
+    <div class="hero-fade"></div>
+    <div class="x-wrap">
+      <div class="hero-copy">
+        <h1>Understand the people you lead.</h1>
+        <p class="x-lede">Spark Traits shows you how each person on your team makes decisions, works with others and handles pressure. Each assessment takes about twelve minutes. You get a clear profile for every person and a view of the whole team.</p>
+
+        <form class="x-start" id="startForm" novalidate>
+          <h2>Try it yourself first</h2>
+          <p class="sub">See exactly what your team will experience. Free, about twelve minutes.</p>
+          <div class="fields">
+            <div><label class="x-f" for="nameIn">First name</label><input id="nameIn" autocomplete="given-name" required maxlength="40"></div>
+            <div><label class="x-f" for="lastIn">Last name</label><input id="lastIn" autocomplete="family-name" required maxlength="60"></div>
+            <button class="x-btn" type="submit">Begin assessment</button>
+          </div>
+          <p class="x-err" id="sErr" role="alert"></p>
+          <p class="x-fine" id="teamNote" hidden></p>
+          <p class="x-fine">Ready to bring in your team? <a href="#contact">Talk with us</a></p>
+        </form>
+        <p class="x-fine" id="resume" hidden>You have a test in progress. <button type="button" id="resumeBtn" class="x-linkbtn">Pick up where you left off</button></p>
+      </div>
+    </div>
+    <div class="x-hint"><div class="x-wrap"><p><span>Drag to turn it through the fourth dimension.</span></p></div></div>
+  </section>
+
+  <section class="sample">
+    <div class="x-wrap">
+      <h2>See your whole team at once.</h2>
+      <p class="x-intro">The team view puts everyone on the same five scales. You can see who thinks alike, who balances whom, and where the team has gaps.</p>
+
+      <div class="device" data-zoom>
+        <div class="screen-frame"><div class="x-screen">
+          <div class="instrument" id="instrument" aria-label="Sample team view">
+            <div class="inst-head">
+              <div class="people"><span><span class="x-chip">JM</span>Jordan M.</span><span><span class="x-chip">AR</span>Ana R.</span><span><span class="x-chip">KT</span>Kai T.</span><span><span class="x-chip">SL</span>Sam L.</span><span><span class="x-chip">DP</span>Dev P.</span></div>
+              <span class="avg-key"><i></i>Team average</span>
+            </div>
+            <div class="x-row">
+          <div class="x-name">Openness</div>
+          <div class="x-scale"><div class="x-track"><div class="x-ticks"></div><div class="x-avg" style="--v:63%"></div><span class="x-p" style="--v:78%; --d:0ms" title="Jordan M., 78" aria-label="Jordan M., 78">JM</span><span class="x-p" style="--v:52%; --d:60ms" title="Ana R., 52" aria-label="Ana R., 52">AR</span><span class="x-p" style="--v:31%; --d:120ms" title="Kai T., 31" aria-label="Kai T., 31">KT</span><span class="x-p" style="--v:66%; --d:180ms" title="Sam L., 66" aria-label="Sam L., 66">SL</span><span class="x-p" style="--v:88%; --d:240ms" title="Dev P., 88" aria-label="Dev P., 88">DP</span></div>
+            <div class="x-poles"><span>Prefers the proven</span><span>Seeks the new</span></div></div>
+          <div class="x-score"><b>63</b><span>Team avg</span></div>
+        </div>
+        <div class="x-row">
+          <div class="x-name">Conscientiousness</div>
+          <div class="x-scale"><div class="x-track"><div class="x-ticks"></div><div class="x-avg" style="--v:70%"></div><span class="x-p" style="--v:84%; --d:90ms" title="Jordan M., 84" aria-label="Jordan M., 84">JM</span><span class="x-p" style="--v:71%; --d:150ms" title="Ana R., 71" aria-label="Ana R., 71">AR</span><span class="x-p" style="--v:90%; --d:210ms" title="Kai T., 90" aria-label="Kai T., 90">KT</span><span class="x-p" style="--v:45%; --d:270ms" title="Sam L., 45" aria-label="Sam L., 45">SL</span><span class="x-p" style="--v:62%; --d:330ms" title="Dev P., 62" aria-label="Dev P., 62">DP</span></div>
+            <div class="x-poles"><span>Flexible, improvises</span><span>Structured, exacting</span></div></div>
+          <div class="x-score"><b>70</b><span>Team avg</span></div>
+        </div>
+        <div class="x-row">
+          <div class="x-name">Extraversion</div>
+          <div class="x-scale"><div class="x-track"><div class="x-ticks"></div><div class="x-avg" style="--v:57%"></div><span class="x-p" style="--v:61%; --d:180ms" title="Jordan M., 61" aria-label="Jordan M., 61">JM</span><span class="x-p" style="--v:24%; --d:240ms" title="Ana R., 24" aria-label="Ana R., 24">AR</span><span class="x-p" style="--v:47%; --d:300ms" title="Kai T., 47" aria-label="Kai T., 47">KT</span><span class="x-p" style="--v:82%; --d:360ms" title="Sam L., 82" aria-label="Sam L., 82">SL</span><span class="x-p" style="--v:70%; --d:420ms" title="Dev P., 70" aria-label="Dev P., 70">DP</span></div>
+            <div class="x-poles"><span>Reserved, reflective</span><span>Outgoing, energized by people</span></div></div>
+          <div class="x-score"><b>57</b><span>Team avg</span></div>
+        </div>
+        <div class="x-row">
+          <div class="x-name">Agreeableness</div>
+          <div class="x-scale"><div class="x-track"><div class="x-ticks"></div><div class="x-avg" style="--v:54%"></div><span class="x-p" style="--v:42%; --d:270ms" title="Jordan M., 42" aria-label="Jordan M., 42">JM</span><span class="x-p" style="--v:79%; --d:330ms" title="Ana R., 79" aria-label="Ana R., 79">AR</span><span class="x-p" style="--v:63%; --d:390ms" title="Kai T., 63" aria-label="Kai T., 63">KT</span><span class="x-p" style="--v:55%; --d:450ms" title="Sam L., 55" aria-label="Sam L., 55">SL</span><span class="x-p" style="--v:30%; --d:510ms" title="Dev P., 30" aria-label="Dev P., 30">DP</span></div>
+            <div class="x-poles"><span>Direct, challenging</span><span>Accommodating, cooperative</span></div></div>
+          <div class="x-score"><b>54</b><span>Team avg</span></div>
+        </div>
+        <div class="x-row">
+          <div class="x-name">Emotional stability</div>
+          <div class="x-scale"><div class="x-track"><div class="x-ticks"></div><div class="x-avg" style="--v:70%"></div><span class="x-p" style="--v:88%; --d:360ms" title="Jordan M., 88" aria-label="Jordan M., 88">JM</span><span class="x-p" style="--v:58%; --d:420ms" title="Ana R., 58" aria-label="Ana R., 58">AR</span><span class="x-p" style="--v:74%; --d:480ms" title="Kai T., 74" aria-label="Kai T., 74">KT</span><span class="x-p" style="--v:49%; --d:540ms" title="Sam L., 49" aria-label="Sam L., 49">SL</span><span class="x-p" style="--v:81%; --d:600ms" title="Dev P., 81" aria-label="Dev P., 81">DP</span></div>
+            <div class="x-poles"><span>Reactive under pressure</span><span>Steady under pressure</span></div></div>
+          <div class="x-score"><b>70</b><span>Team avg</span></div>
+        </div>
+            <div class="inst-foot"><span>Sample team. Hover a marker to see each score.</span><span>Neither end of a scale is better.</span></div>
+          </div>
+        </div></div>
+        <div class="base"></div>
+      </div>
+
+      <div class="spec" role="list">
+        <div role="listitem"><b>60</b><span>Statements</span></div>
+        <div role="listitem"><b>12 min</b><span>Per person</span></div>
+        <div role="listitem"><b>5</b><span>Core traits</span></div>
+        <div role="listitem"><b>5</b><span>Work drivers</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="x-block" id="report">
+    <div class="x-wrap">
+      <div class="tiles-head">
+        <h2>Everything you need to understand your team.</h2>
+        <p>Plain language you can bring into one-on-ones, team meetings and planning sessions.</p>
+      </div>
+
+      <div class="tiles">
+        <article class="tile">
+          <h3>A profile for every person.</h3>
+          <p>Trait scores from 0 to 100, five work drivers, and what each score looks like in how that person plans, decides and communicates.</p>
+          <div class="vis" data-speed="-0.12" aria-hidden="true">
+            <div class="phone"><div class="scr">
+              <div class="who">Profile</div>
+              <div class="x-nm">Ana R.</div>
+              <div class="mini">
+                <div>Openness<b>52</b><i style="--v:52%"></i></div>
+                <div>Conscientiousness<b>71</b><i style="--v:71%"></i></div>
+                <div>Extraversion<b>24</b><i style="--v:24%"></i></div>
+                <div>Agreeableness<b>79</b><i style="--v:79%"></i></div>
+                <div>Emotional stability<b>58</b><i style="--v:58%"></i></div>
+              </div>
+            </div></div>
+          </div>
+        </article>
+
+        <article class="tile dark">
+          <h3>Growth edges.</h3>
+          <p>For each person, the pattern most likely to hold them back, with three habits they can work on and you can support.</p>
+          <div class="vis" data-speed="-0.06" aria-hidden="true">
+            <div class="card">
+              <div class="k">Growth edge for Kai T.</div>
+              <h4>Says yes before weighing the cost</h4>
+              <p class="t">High conscientiousness and high agreeableness make Kai reliable, and quick to take on more than the week allows.</p>
+              <ul class="habits">
+                <li class="done">Ask for a day before committing to new work</li>
+                <li>Name one thing to drop when adding one</li>
+                <li>Review the week's load every Friday</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <article class="tile x-wide">
+          <div class="copy">
+            <h3>Know what each person needs from you.</h3>
+            <p>Before a one-on-one, check how that person prefers to get feedback, take on work and handle pressure. It takes a minute and changes the conversation.</p>
+          </div>
+          <div class="vis" data-speed="-0.08" aria-hidden="true">
+            <div class="stack">
+              <div class="card"><div class="who-row"><span class="x-chip">JM</span><div><b>Jordan M.</b><span>Prefers direct feedback, in writing first</span></div><span class="x-tag">Tue 1:1</span></div></div>
+              <div class="card"><div class="who-row"><span class="x-chip">SL</span><div><b>Sam L.</b><span>Thinks out loud, wants time to talk it through</span></div><span class="x-tag">Wed 1:1</span></div></div>
+              <div class="card"><div class="who-row"><span class="x-chip">DP</span><div><b>Dev P.</b><span>Steady under pressure, give them the hard project</span></div><span class="x-tag">Thu 1:1</span></div></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="tile">
+          <h3>A debrief with a person.</h3>
+          <p>A free 30-minute conversation to walk through your team's results and decide what to do with them.</p>
+          <div class="vis" data-speed="-0.06" aria-hidden="true">
+            <div class="card">
+              <div class="k">Team debrief</div>
+              <h4>30 minutes, by video</h4>
+              <div class="day"><span>Tuesday</span><span>Eastern time</span></div>
+              <div class="slots"><span>9:30</span><span class="x-on">11:00</span><span>2:30</span></div>
+              <div class="day"><span>Wednesday</span></div>
+              <div class="slots"><span>10:00</span><span>1:00</span><span>4:00</span></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="tile">
+          <h3>Workshops that stick.</h3>
+          <p>A facilitated session that turns everyone's profiles into working agreements your team will use.</p>
+          <div class="vis" data-speed="-0.06" aria-hidden="true">
+            <div class="card">
+              <div class="k">Working agreements</div>
+              <h4>Product team</h4>
+              <ul class="agree">
+                <li>Big decisions get a written proposal a day ahead</li>
+                <li>Disagree in the meeting, not after it</li>
+                <li>Friday afternoons stay free of meetings</li>
+              </ul>
+              <div class="signed"><span class="x-chip">JM</span><span class="x-chip">AR</span><span class="x-chip">KT</span><span class="x-chip">SL</span><span class="x-chip">DP</span>&nbsp; Agreed by all five</div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="x-block tinted" id="how">
+    <div class="x-wrap">
+      <h2 class="center-h">Three steps to a clear read on your team.</h2>
+      <div class="x-steps">
+        <div class="step"><span class="x-n">1</span><h3>Try it yourself</h3><p>Take the assessment so you know exactly what your team will see. About twelve minutes.</p></div>
+        <div class="step"><span class="x-n">2</span><h3>Invite your team</h3><p>Each person takes it on their own time and gets their own report.</p></div>
+        <div class="step"><span class="x-n">3</span><h3>Review the team view</h3><p>See everyone side by side, then walk through it with us in a free debrief.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="x-block x-band" id="uses">
+    <div class="x-wrap split">
+      <div>
+        <h2>Put it to work</h2>
+        <p class="x-intro">The profiles are most useful inside the conversations you already have with your team.</p>
+        <div class="actions">
+          <a class="x-btn x-light" href="#contact">Talk about your team</a>
+          <a class="x-btn x-ghost" href="#top">Try it yourself first</a>
+        </div>
+      </div>
+      <div class="list">
+        <div class="item"><h3>Staffing projects</h3><p>Before you assign a project team, see where the group will overlap and where it will have gaps.</p></div>
+        <div class="item"><h3>Working through friction</h3><p>When two people keep clashing, their profiles often show why, and give you neutral language to talk about it.</p></div>
+        <div class="item"><h3>Onboarding</h3><p>Help a new hire and their manager learn how the other works in the first week instead of the first quarter.</p></div>
+        <div class="item"><h3>Leadership offsites</h3><p>Give your leadership team a shared language for how each of you decides, so planning goes faster.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="x-block" id="method">
+    <div class="x-wrap split">
+      <div>
+        <h2>Built on established science</h2>
+        <p class="x-intro">The Big Five is the most widely studied model of personality in psychology. We use it because it has decades of research behind it.</p>
+      </div>
+      <div class="list">
+        <div class="item"><h3>Research-based items</h3><p>Statements come from the public-domain International Personality Item Pool, the Big-Five Factor Markers developed by Lewis Goldberg (1992).</p></div>
+        <div class="item"><h3>Clear scoring</h3><p>Each trait is scored from 0 to 100. No types, no boxes, no four-letter codes.</p></div>
+        <div class="item"><h3>Work drivers</h3><p>A short custom scale that adds what the Big Five leaves out: the conditions that keep people motivated at work.</p></div>
+        <div class="item"><h3>Shared with consent</h3><p>Each person sees their own report first and chooses what to share with the team.</p></div>
+        <div class="item"><h3>For development</h3><p>Spark Traits is built for coaching, development and team conversations. It is not designed for hiring or promotion decisions.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="x-block" id="contact" style="padding-top:0">
+    <div class="x-wrap split">
+      <div>
+        <h2>Talk about your team</h2>
+        <p class="x-intro">Tell us about your team and what you want to understand. We reply within one business day.</p>
+        <p class="x-mail">Or email <a href="mailto:hello@sparktraits.com">hello@sparktraits.com</a></p>
+      </div>
+      <form class="contact-form" id="contactForm" novalidate>
+        <div><label class="x-f" for="cName">Name</label><input id="cName" autocomplete="name" required maxlength="80"></div>
+        <div><label class="x-f" for="cEmail">Work email</label><input id="cEmail" type="email" autocomplete="email" required maxlength="120"></div>
+        <div><label class="x-f" for="cCompany">Company (optional)</label><input id="cCompany" autocomplete="organization" maxlength="120"></div>
+        <div><label class="x-f" for="cSize">Team size (optional)</label><input id="cSize" inputmode="numeric" maxlength="20"></div>
+        <div class="full"><label class="x-f" for="cMsg">How can we help?</label><textarea id="cMsg" required maxlength="2000"></textarea></div>
+        <div style="position:absolute;left:-9999px" aria-hidden="true"><label for="cWebsite">Website</label><input id="cWebsite" tabindex="-1" autocomplete="off"></div>
+        <p class="x-err full" id="cErr" role="alert"></p>
+        <button class="x-btn" type="submit" id="cBtn">Send message</button>
+        <p class="x-ok" id="cOk" hidden></p>
+      </form>
+    </div>
+  </section>
+
+  <div class="x-legacy" aria-hidden="true"><canvas id="cIntro"></canvas><div id="chips"></div><small id="chipLbl"></small><b id="chipType"></b><p id="heroHint"></p></div>
+<footer>
+  <div class="x-wrap">
+    <a class="brand" href="#top" aria-label="Spark Traits home"><svg class="logo" viewBox="0 -948 6618 1158" height="20" role="img" aria-label="Spark Traits"><g transform="translate(0 -935.9) scale(41.207)"><path class="sp-b" d="M14.000 2.500C14.850 9.600 18.400 13.150 25.500 14.000C18.400 14.850 14.850 18.400 14.000 25.500C13.150 18.400 9.600 14.850 2.500 14.000C9.600 13.150 13.150 9.600 14.000 2.500Z" fill="#E04E14"/><path class="sp-s" d="M24.400 0.200C24.651 2.299 25.701 3.349 27.800 3.600C25.701 3.851 24.651 4.901 24.400 7.000C24.149 4.901 23.099 3.851 21.000 3.600C23.099 3.349 24.149 2.299 24.400 0.200Z" fill="#E04E14"/></g><g transform="translate(1340 0)" fill="#1E130E"><path d="M607 -507C606 -658 505 -741 321 -741C146 -741 45 -659 45 -517C45 -404 102 -349 250 -321L352 -301C452 -282 489 -254 489 -195C489 -134 433 -97 342 -97C240 -97 183 -140 178 -218H32C41 -62 148 23 334 23C522 23 633 -64 633 -213C633 -328 575 -388 440 -414L326 -436C219 -457 188 -478 188 -531C188 -586 236 -621 314 -621C409 -621 462 -581 467 -507Z M847 -540H707V218H847V-64C881 -4 929 24 997 24C1127 24 1223 -98 1223 -262C1223 -338 1201 -414 1165 -464C1129 -515 1062 -549 997 -549C929 -549 881 -520 847 -460ZM965 -432C1036 -432 1083 -364 1083 -260C1083 -161 1035 -93 965 -93C894 -93 847 -161 847 -262C847 -364 894 -432 965 -432Z M1766 -17C1742 -40 1734 -56 1734 -83V-383C1734 -493 1659 -549 1513 -549C1367 -549 1291 -487 1282 -362H1417C1424 -418 1447 -436 1516 -436C1570 -436 1597 -418 1597 -382C1597 -364 1588 -349 1573 -340C1554 -330 1554 -330 1485 -319L1429 -309C1322 -291 1270 -236 1270 -139C1270 -42 1335 23 1434 23C1494 23 1548 -2 1598 -54C1598 -26 1601 -16 1614 0H1766ZM1597 -217C1597 -136 1557 -90 1486 -90C1439 -90 1410 -115 1410 -155C1410 -197 1432 -217 1490 -229L1538 -238C1575 -245 1581 -247 1597 -255Z M1843 -540V0H1983V-287C1983 -369 2024 -410 2106 -410C2121 -410 2131 -409 2150 -406V-548C2142 -549 2139 -549 2133 -549C2069 -549 2014 -507 1983 -434V-540Z M2344 -330V-729H2204V0H2344V-177L2400 -238L2529 0H2693L2496 -336L2680 -540H2521Z"/><path d="M3277.4 -647H3516.4V-729H2944.4V-647H3184.4V0H3277.4Z M3535.4 -524V0H3619.4V-272C3620.4 -398 3672.4 -454 3787.4 -451V-536C3773.4 -538 3765.4 -539 3755.4 -539C3701.4 -539 3660.4 -507 3612.4 -429V-524Z M4310.4 -49C4301.4 -47 4297.4 -47 4292.4 -47C4263.4 -47 4247.4 -62 4247.4 -88V-396C4247.4 -489 4179.4 -539 4050.4 -539C3973.4 -539 3912.4 -517 3876.4 -478C3852.4 -451 3842.4 -421 3840.4 -369H3924.4C3931.4 -433 3969.4 -462 4047.4 -462C4123.4 -462 4164.4 -434 4164.4 -384V-362C4163.4 -326 4145.4 -313 4077.4 -304C3959.4 -289 3941.4 -285 3909.4 -272C3848.4 -246 3817.4 -200 3817.4 -132C3817.4 -37 3883.4 23 3989.4 23C4055.4 23 4108.4 0 4167.4 -54C4173.4 0 4199.4 23 4253.4 23C4271.4 23 4282.4 21 4310.4 14ZM4164.4 -165C4164.4 -137 4156.4 -120 4131.4 -97C4097.4 -66 4056.4 -50 4007.4 -50C3942.4 -50 3904.4 -81 3904.4 -134C3904.4 -189 3940.4 -217 4030.4 -230C4119.4 -242 4136.4 -246 4164.4 -259Z M4463.4 -524H4380.4V0H4463.4ZM4463.4 -729H4379.4V-624H4463.4Z M4771.4 -524H4685.4V-668H4602.4V-524H4531.4V-456H4602.4V-60C4602.4 -6 4638.4 23 4703.4 23C4725.4 23 4743.4 21 4771.4 16V-54C4759.4 -51 4748.4 -50 4731.4 -50C4695.4 -50 4685.4 -60 4685.4 -97V-456H4771.4Z M5215.4 -378C5214.4 -481 5146.4 -539 5025.4 -539C4903.4 -539 4824.4 -476 4824.4 -379C4824.4 -297 4866.4 -258 4990.4 -228L5068.4 -209C5126.4 -195 5149.4 -174 5149.4 -137C5149.4 -87 5100.4 -54 5027.4 -54C4982.4 -54 4944.4 -67 4923.4 -89C4910.4 -104 4904.4 -119 4899.4 -156H4811.4C4815.4 -35 4883.4 23 5020.4 23C5152.4 23 5236.4 -42 5236.4 -143C5236.4 -221 5192.4 -264 5088.4 -289L5008.4 -308C4940.4 -324 4911.4 -346 4911.4 -383C4911.4 -432 4954.4 -462 5022.4 -462C5089.4 -462 5125.4 -433 5127.4 -378Z"/></g></svg></a>
+    <nav aria-label="Footer">
+      <a href="#method">Method</a>
+      <a href="#contact">Contact</a>
+      <a href="/privacy.html">Privacy</a>
+    </nav>
+    <p class="cite">&copy; 2026 Spark Traits. Trait items adapted from the IPIP Big-Five Factor Markers (Goldberg, 1992), public domain. Work drivers scale is our own.</p>
+  </div>
+</footer>
 </main>
 <!-- QUIZ -->
 <main id="s-quiz" class="screen" hidden>
@@ -901,13 +1364,13 @@ const url=URL.createObjectURL(new Blob([md],{type:"text/markdown"})); const a=do
 });
 function goHome(e){ if(e) e.preventDefault(); if(!$("s-intro").hidden){ window.scrollTo({top:0,behavior:reduce?"auto":"smooth"}); } else show("intro"); setTimeout(()=>$("nameIn").focus({preventScroll:true}),400); }
 $("navStart").addEventListener("click",goHome); $("homeLink").addEventListener("click",goHome);
-document.querySelectorAll('a[href="#about"],a[href="#contact"]').forEach(a=>a.addEventListener("click",e=>{ if($("s-intro").hidden){ e.preventDefault(); show("intro"); setTimeout(()=>document.querySelector(a.getAttribute("href")).scrollIntoView({behavior:reduce?"auto":"smooth"}),60); } }));
+document.querySelectorAll('a[href^="#"]:not(#navStart):not(#homeLink):not([href="#top"])').forEach(a=>a.addEventListener("click",e=>{ if($("s-intro").hidden){ e.preventDefault(); show("intro"); setTimeout(()=>document.querySelector(a.getAttribute("href")).scrollIntoView({behavior:reduce?"auto":"smooth"}),60); } }));
 $("contactForm").addEventListener("submit",async e=>{
 e.preventDefault();
-const name=$("cName").value.trim(), email=$("cEmail").value.trim(), msg=$("cMsg").value.trim();
+const name=$("cName").value.trim(), email=$("cEmail").value.trim(), msg0=$("cMsg").value.trim(), co=($("cCompany")||{value:""}).value.trim(), ts=($("cSize")||{value:""}).value.trim(), msg=msg0+(co?"\n\nCompany: "+co:"")+(ts?"\nTeam size: "+ts:"");
 if(!name){$("cErr").textContent="Add your name so we know who to reply to."; $("cName").focus(); return;}
 if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){$("cErr").textContent="That email doesn't look complete. Check it and try again."; $("cEmail").focus(); return;}
-if(!msg){$("cErr").textContent="Write a short message before sending."; $("cMsg").focus(); return;}
+if(!msg0){$("cErr").textContent="Write a short message before sending."; $("cMsg").focus(); return;}
 $("cErr").textContent=""; $("cBtn").disabled=true;
 if($("cWebsite").value){ $("cOk").hidden=false; $("cOk").textContent="Thanks. Your message is on its way."; return; }
 let ok=await notify(`Spark Traits message from ${name}`,{Name:name,Email:email,Message:msg,_replyto:email});
@@ -918,6 +1381,174 @@ $("cBtn").disabled=false;
 });
 if(S.done){ results(); } else show("intro");
 addEventListener("resize",()=>{});
+})();
+</script>
+<script>
+document.documentElement.classList.add('js');
+(function(){
+  // Team view: markers settle into place once
+  var inst = document.getElementById('instrument');
+  var run = function(){ requestAnimationFrame(function(){ inst.classList.add('run'); }); };
+  if ('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(e){ if(e[0].isIntersecting){ run(); io.disconnect(); } }, {threshold:.25});
+    io.observe(inst);
+  } else { run(); }
+
+  // 4D monochrome lattice across the hero band
+  (function(){
+    var cv = document.getElementById('matrix'); if(!cv || !cv.getContext) return;
+    var host = cv.parentNode, ctx = cv.getContext('2d'), N = 4, P = [], E = [], NB = [];
+    var idx = function(a,b,c,d){ return ((a*N+b)*N+c)*N+d; };
+    for (var a=0;a<N;a++) for (var b=0;b<N;b++) for (var c=0;c<N;c++) for (var d=0;d<N;d++){
+      P.push([a,b,c,d].map(function(v){ return (v/(N-1))*2-1; })); NB.push([]);
+    }
+    function link(i,j){ E.push([i,j]); NB[i].push(j); NB[j].push(i); }
+    for (var a=0;a<N;a++) for (var b=0;b<N;b++) for (var c=0;c<N;c++) for (var d=0;d<N;d++){
+      var i = idx(a,b,c,d);
+      if (a<N-1) link(i, idx(a+1,b,c,d));
+      if (b<N-1) link(i, idx(a,b+1,c,d));
+      if (c<N-1) link(i, idx(a,b,c+1,d));
+      if (d<N-1) link(i, idx(a,b,c,d+1));
+    }
+    var D4 = 3.6, D3 = 7;
+    var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var st = { spin:0.9, tilt:-0.42, turn:0.6, vs:0, vt:0 };
+    var auto = reduce ? 0 : 0.0016;
+    function rot(p,i,j,t){ var c=Math.cos(t), s=Math.sin(t), x=p[i], y=p[j]; p[i]=x*c-y*s; p[j]=x*s+y*c; }
+    function project(p0, spin, tilt, turn){
+      var p = p0.slice();
+      rot(p,0,3, spin); rot(p,1,3, spin*0.62 + 0.5); rot(p,2,3, spin*0.38);
+      rot(p,0,2, turn); rot(p,1,2, tilt);
+      var k4 = D4/(D4 - p[3]); var x=p[0]*k4, y=p[1]*k4, z=p[2]*k4;
+      var k3 = D3/(D3 - z);
+      return [x*k3, y*k3, z, p[3]];
+    }
+    var maxR = 0;
+    for (var n=0;n<600;n++){
+      var sp=Math.random()*6.283, tl=Math.random()*6.283, tr=Math.random()*6.283;
+      for (var k=0;k<P.length;k+=5){ var q=project(P[k],sp,tl,tr); maxR=Math.max(maxR, Math.hypot(q[0],q[1])); }
+    }
+    var W=0, H=0, dpr=1, wide=true, proj=new Array(P.length), hover=-1, dragging=false, lastX=0, lastY=0;
+    function size(){
+      dpr = Math.min(window.devicePixelRatio||1, 2);
+      W = host.clientWidth; H = host.clientHeight; wide = W >= 960;
+      cv.width=Math.round(W*dpr); cv.height=Math.round(H*dpr); ctx.setTransform(dpr,0,0,dpr,0,0);
+    }
+    function draw(){
+      ctx.clearRect(0,0,W,H);
+      var cx, cy, span, fade;
+      if (wide){ cx = W*0.73; cy = H*0.5; span = Math.min(H*0.98, W*0.52); fade = 1; }
+      else { cx = W*0.62; cy = H*0.30; span = Math.min(W*1.05, H*0.75); fade = 0.32; }
+      var sc = (span*0.5)/maxR;
+      for (var k=0;k<P.length;k++){ var q=project(P[k], st.spin, st.tilt, st.turn); proj[k]=[cx+q[0]*sc, cy+q[1]*sc, q[2], q[3]]; }
+      var hi = {};
+      if (hover>=0){ hi[hover]=1; NB[hover].forEach(function(j){ hi[j]=1; }); }
+      for (var e=0;e<E.length;e++){
+        var A=proj[E[e][0]], B=proj[E[e][1]];
+        var dz = Math.max(0, Math.min(1, ((A[2]+B[2])/2 + 2)/4));
+        var on = hover>=0 && (E[e][0]===hover || E[e][1]===hover);
+        var al = on ? .9 : ((hover>=0?0.03:0.045) + (hover>=0?0.08:0.15)*dz);
+        ctx.strokeStyle = 'rgba(19,35,58,' + (al*fade).toFixed(3) + ')';
+        ctx.lineWidth = on ? 1.5 : 1;
+        ctx.beginPath(); ctx.moveTo(A[0],A[1]); ctx.lineTo(B[0],B[1]); ctx.stroke();
+      }
+      for (var k=0;k<proj.length;k++){
+        var q=proj[k], dz=Math.max(0,Math.min(1,(q[2]+2)/4)), w=(q[3]+2)/4;
+        var r = 1 + 2.4*dz*w, al = 0.22 + 0.68*dz;
+        if (hover>=0 && !hi[k]) al *= 0.45;
+        if (hi[k]){ r += k===hover ? 3 : 1.2; al = 1; }
+        ctx.fillStyle = 'rgba(19,35,58,' + (al*fade).toFixed(3) + ')';
+        ctx.beginPath(); ctx.arc(q[0], q[1], r, 0, 6.2832); ctx.fill();
+        if (k===hover){ ctx.strokeStyle='rgba(19,35,58,.35)'; ctx.lineWidth=1; ctx.beginPath(); ctx.arc(q[0],q[1], r+6, 0, 6.2832); ctx.stroke(); }
+      }
+    }
+    function step(){
+      if (!dragging){
+        st.spin += st.vs + auto; st.tilt += st.vt;
+        st.vs *= 0.94; st.vt *= 0.94;
+        st.tilt += (-0.42 - st.tilt) * 0.004;
+      }
+      draw();
+    }
+    var running=false, raf=0, visible=true;
+    function loop(){ step(); raf=requestAnimationFrame(loop); }
+    function start(){ if(!running && visible && !document.hidden){ running=true; raf=requestAnimationFrame(loop); } }
+    function stop(){ running=false; cancelAnimationFrame(raf); }
+    function pick(x,y){
+      var best=-1, bd=18*18;
+      for (var k=0;k<proj.length;k++){ var dx=proj[k][0]-x, dy=proj[k][1]-y, dd=dx*dx+dy*dy; if(dd<bd){ bd=dd; best=k; } }
+      return best;
+    }
+    cv.addEventListener('pointerdown', function(ev){
+      dragging=true; lastX=ev.clientX; lastY=ev.clientY; st.vs=st.vt=0;
+      cv.setPointerCapture(ev.pointerId); cv.classList.add('grabbing');
+    });
+    cv.addEventListener('pointermove', function(ev){
+      if (dragging){
+        var dx=ev.clientX-lastX, dy=ev.clientY-lastY; lastX=ev.clientX; lastY=ev.clientY;
+        st.vs = dx*0.006; st.vt = dy*0.006; st.spin += st.vs; st.tilt += st.vt;
+        if (!running) draw();
+      } else if (ev.pointerType === 'mouse'){
+        var r = cv.getBoundingClientRect(); hover = pick(ev.clientX-r.left, ev.clientY-r.top);
+        cv.style.cursor = hover>=0 ? 'pointer' : '';
+        if (!running) draw();
+      }
+    });
+    function end(ev){ if(!dragging) return; dragging=false; cv.classList.remove('grabbing'); try{ cv.releasePointerCapture(ev.pointerId); }catch(e){} }
+    cv.addEventListener('pointerup', end); cv.addEventListener('pointercancel', end);
+    cv.addEventListener('pointerleave', function(){ if(!dragging){ hover=-1; if(!running) draw(); } });
+    cv.addEventListener('dblclick', function(){ st.vs += 0.12; });
+    cv.addEventListener('keydown', function(ev){
+      var k=ev.key, used=true;
+      if (k==='ArrowLeft') st.vs -= 0.03; else if (k==='ArrowRight') st.vs += 0.03;
+      else if (k==='ArrowUp') st.vt -= 0.03; else if (k==='ArrowDown') st.vt += 0.03;
+      else used=false;
+      if (used){ ev.preventDefault(); start(); }
+    });
+    size(); draw();
+    if ('ResizeObserver' in window){ new ResizeObserver(function(){ size(); draw(); }).observe(host); }
+    else { window.addEventListener('resize', function(){ size(); draw(); }); }
+    if ('IntersectionObserver' in window){
+      new IntersectionObserver(function(en){ visible=en[0].isIntersecting; visible ? start() : stop(); }).observe(host);
+    }
+    document.addEventListener('visibilitychange', function(){ document.hidden ? stop() : start(); });
+    start();
+  })();
+
+  // Scroll-linked parallax
+  (function(){
+    if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var hero = document.querySelector('.x-hero'), canvas = hero.querySelector('canvas'), copy = hero.querySelector('.hero-copy');
+    var speeds = [].slice.call(document.querySelectorAll('[data-speed]'));
+    var zooms = [].slice.call(document.querySelectorAll('[data-zoom]'));
+    var ticking = false;
+    function update(){
+      ticking = false;
+      var vh = window.innerHeight, y = window.scrollY, hh = hero.offsetHeight;
+      if (y < hh){
+        canvas.style.transform = 'translate3d(0,' + (y*0.45).toFixed(1) + 'px,0)';
+        copy.style.transform = 'translate3d(0,' + (y*0.15).toFixed(1) + 'px,0)';
+        copy.style.opacity = Math.max(0, 1 - y/(hh*0.85)).toFixed(3);
+      }
+      var narrow = window.innerWidth < 960;
+      speeds.forEach(function(el){
+        if (narrow){ el.style.transform = ''; return; }
+        var r = el.parentNode.getBoundingClientRect();
+        if (r.bottom < -200 || r.top > vh + 200) return;
+        var off = (r.top + r.height/2) - vh/2;
+        el.style.transform = 'translate3d(0,' + (off * parseFloat(el.dataset.speed)).toFixed(1) + 'px,0)';
+      });
+      zooms.forEach(function(el){
+        var r = el.getBoundingClientRect();
+        var p = Math.max(0, Math.min(1, (vh - r.top) / (vh*0.75)));
+        el.style.transform = 'scale(' + (0.86 + 0.14*p).toFixed(4) + ')';
+      });
+    }
+    window.addEventListener('scroll', function(){ if(!ticking){ ticking = true; requestAnimationFrame(update); } }, {passive:true});
+    window.addEventListener('resize', update);
+    update();
+  })();
+
 })();
 </script>
 </body>
