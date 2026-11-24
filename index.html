@@ -395,7 +395,7 @@ th{font-family:var(--mono);font-weight:500;font-size:11px;letter-spacing:.08em;t
   .tile.x-wide .vis{position:relative; left:auto; right:auto; bottom:auto; justify-content:flex-end}
 
   /* Phone */
-  .phone{width:280px; height:560px; background:#0E1828; border-radius:48px; padding:11px; box-shadow:0 50px 80px -40px rgba(19,35,58,.6); margin-bottom:-140px}
+  .phone{width:280px; height:560px; background:#0E1828; border-radius:48px; padding:11px; box-shadow:0 50px 80px -40px rgba(19,35,58,.6); margin-bottom:-200px}
   .phone .scr{height:100%; background:#fff; border-radius:38px; padding:54px 20px 20px; text-align:left; color:var(--ink); position:relative}
   .phone .scr::before{content:""; position:absolute; top:14px; left:50%; width:84px; height:24px; margin-left:-42px; background:#0E1828; border-radius:20px}
   .scr .who{font-size:13px; color:var(--slate)}
@@ -541,6 +541,14 @@ th{font-family:var(--mono);font-weight:500;font-size:11px;letter-spacing:.08em;t
   .x-btn:hover{background:var(--ink-2)}
   .x-btn.x-ghost{background:transparent; color:#fff; border-color:rgba(255,255,255,.5)}
   .x-btn.x-ghost:hover{background:rgba(255,255,255,.08)}
+  .samples{display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:10px; margin-top:26px; font-size:15px; color:var(--slate)}
+  .samples a{display:inline-flex; align-items:center; height:38px; padding:0 16px; border:1px solid #CDD2D9; border-radius:980px; color:var(--ink); text-decoration:none; background:#fff}
+  .samples a:hover{border-color:var(--ink)}
+  .drivers-list{list-style:none; margin:14px 0 0; padding:0}
+  .drivers-list li{display:grid; grid-template-columns:120px 1fr; gap:12px; padding:9px 0; border-top:1px solid var(--rule); color:var(--ink-2); font-size:16px}
+  .drivers-list b{color:var(--ink); font-weight:500}
+  .samplebar{background:var(--ink); color:#fff; border-radius:14px; padding:14px 18px; margin:18px 0 0; font-size:15px}
+  .samplebar a{color:#fff; text-underline-offset:3px}
   /* Site-wide palette: carries the new look into the test and report screens */
   :root{--bg:#FFFFFF; --surface:#FFFFFF; --ink:#13233A; --muted:#5A6676; --line:#D9DDE3; --line-strong:#9AA3AF; --warm:#F3F4F6; --glow:#E9ECF0; --accent:#E04E14; --accent-deep:#B83D0E}
   .bar .mark svg.logo{width:auto; height:30px}
@@ -576,7 +584,7 @@ th{font-family:var(--mono);font-weight:500;font-size:11px;letter-spacing:.08em;t
           <p class="sub">See exactly what your team will experience. Free, about twelve minutes.</p>
           <div class="fields">
             <div><label class="x-f" for="nameIn">First name</label><input id="nameIn" autocomplete="given-name" required maxlength="40"></div>
-            <div><label class="x-f" for="lastIn">Last name</label><input id="lastIn" autocomplete="family-name" required maxlength="60"></div>
+            <div><label class="x-f" for="lastIn">Last name (optional)</label><input id="lastIn" autocomplete="family-name" maxlength="60"></div>
             <button class="x-btn" type="submit">Begin assessment</button>
           </div>
           <p class="x-err" id="sErr" role="alert"></p>
@@ -651,13 +659,14 @@ th{font-family:var(--mono);font-weight:500;font-size:11px;letter-spacing:.08em;t
       <div class="tiles-head">
         <h2>Everything you need to understand your team.</h2>
         <p>Plain language you can bring into one-on-ones, team meetings and planning sessions.</p>
+        <div class="samples"><span>See a full sample report:</span><a href="/?sample=architect">The Architect</a><a href="/?sample=connector">The Connector</a><a href="/?sample=anchor">The Anchor</a><a href="/?sample=catalyst">The Catalyst</a></div>
       </div>
 
       <div class="tiles">
         <article class="tile">
           <h3>A profile for every person.</h3>
           <p>Trait scores from 0 to 100, five work drivers, and what each score looks like in how that person plans, decides and communicates.</p>
-          <div class="vis" data-speed="-0.12" aria-hidden="true">
+          <div class="vis" data-speed="-0.05" aria-hidden="true">
             <div class="phone"><div class="scr">
               <div class="who">Profile</div>
               <div class="x-nm">Ana R.</div>
@@ -777,7 +786,14 @@ th{font-family:var(--mono);font-weight:500;font-size:11px;letter-spacing:.08em;t
       <div class="list">
         <div class="item"><h3>Research-based items</h3><p>Statements come from the public-domain International Personality Item Pool, the Big-Five Factor Markers developed by Lewis Goldberg (1992).</p></div>
         <div class="item"><h3>Clear scoring</h3><p>Each trait is scored from 0 to 100. No types, no boxes, no four-letter codes.</p></div>
-        <div class="item"><h3>Work drivers</h3><p>A short custom scale that adds what the Big Five leaves out: the conditions that keep people motivated at work.</p></div>
+        <div class="item"><h3>Work drivers</h3><div><p>A short custom scale that adds what the Big Five leaves out: the conditions that keep people motivated at work. Everyone gets all five, ranked.</p>
+          <ul class="drivers-list">
+            <li><b>Novelty</b><span>New problems where the answer isn't obvious yet.</span></li>
+            <li><b>Connection</b><span>Conversation, collaboration and helping someone else win.</span></li>
+            <li><b>Craft</b><span>Getting it right. Quality work is its own reward.</span></li>
+            <li><b>Progress</b><span>Seeing things move. Shipping and finishing.</span></li>
+            <li><b>Ownership</b><span>Control over how the work gets done.</span></li>
+          </ul></div></div>
         <div class="item"><h3>Shared with consent</h3><p>Each person sees their own report first and chooses what to share with the team.</p></div>
         <div class="item"><h3>For development</h3><p>Spark Traits is built for coaching, development and team conversations. It is not designed for hiring or promotion decisions.</p></div>
       </div>
@@ -866,36 +882,36 @@ th{font-family:var(--mono);font-weight:500;font-size:11px;letter-spacing:.08em;t
 <div class="traits" id="rTraits"></div>
 <p class="note">Scores show where you landed on each scale based on your own answers, from 0 (lowest possible) to 100 (highest possible). Each score compares you with the scale itself, so it says nothing about how you rank against other people. Each end of every scale has real strengths.</p>
 </section>
+<section class="block">
+<div class="bh"><h2>Trait by trait</h2><span class="mono">What each score means for you</span></div>
+<div class="deep" id="rDeep"></div>
+</section>
 <section class="block" id="lockedBlock">
 <div class="bh"><h2>Your full report</h2><span class="mono">Free with your email</span></div>
 <div class="locked">
 <div class="ghosts" aria-hidden="true" id="ghosts"></div>
 <div class="gate">
 <div class="gatecard">
-<h3 id="gTitle">There's a lot more here.</h3>
-<p>Unlock a trait-by-trait breakdown, your top work drivers, your biggest growth edge and three practical next steps.</p>
+<h3 id="gTitle">There's more in your report.</h3>
+<p>Get your five work drivers ranked, your biggest growth edge, and three habits to start this week. Free with your email.</p>
 <form class="gform" id="gateForm" novalidate>
 <label class="mono" for="gEmail">Email</label>
 <input class="field" id="gEmail" type="email" autocomplete="email" required maxlength="120">
-<label class="mono" for="gPhone">Phone</label>
-<input class="field" id="gPhone" type="tel" autocomplete="tel" inputmode="tel" required maxlength="25">
+<label class="mono" for="gPhone">Phone <span style="text-transform:none;letter-spacing:0">(optional)</span></label>
+<input class="field" id="gPhone" type="tel" autocomplete="tel" inputmode="tel" maxlength="25">
 <label class="mono" for="gRole">Role <span style="text-transform:none;letter-spacing:0">(optional)</span></label>
 <input class="field" id="gRole" autocomplete="organization-title" maxlength="80">
 <label class="check"><input type="checkbox" id="gConsult"> I'd like a free 30-minute debrief of my results.</label>
 <div style="position:absolute;left:-9999px" aria-hidden="true"><label for="gWebsite">Website</label><input id="gWebsite" tabindex="-1" autocomplete="off"></div>
 <p class="err" id="gErr" role="alert"></p>
-<button class="btn accent" type="submit">Unlock my full report</button>
-<p class="fine">We'll use your email and phone to follow up about your results. By adding your number, you agree we may call or text you about them. Message and data rates may apply. Reply STOP to opt out of texts, and unsubscribe from email at any time. <a href="/privacy.html">Privacy</a></p>
+<button class="btn accent" type="submit">Email me the full report</button>
+<p class="fine">We'll email you about your results. Phone is optional. If you add your number, you agree we may call or text you about your results or a debrief you asked for. Message and data rates may apply. Reply STOP to opt out of texts, and unsubscribe from email at any time. <a href="/privacy.html">Privacy</a></p>
 </form>
 </div>
 </div>
 </div>
 </section>
 <div id="full" hidden>
-<section class="block">
-<div class="bh"><h2>Trait by trait</h2><span class="mono">What each score means for you</span></div>
-<div class="deep" id="rDeep"></div>
-</section>
 <section class="block">
 <div class="bh"><h2>What drives you</h2><span class="mono">Ranked from your answers</span></div>
 <div class="drivers" id="rDrivers"></div>
@@ -1028,8 +1044,18 @@ const PAUSES = {
 const KEY = "sparktraits.v1";
 let S = {name:"", answers:Array(ITEMS.length).fill(0), idx:0, done:false, unlocked:false, lead:null};
 function load(){try{const r=JSON.parse(localStorage.getItem(KEY)||"null"); if(r&&Array.isArray(r.answers)&&r.answers.length===ITEMS.length) S=Object.assign(S,r);}catch(e){}}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
-load();
+function save(){if(typeof SAMPLE!=="undefined"&&SAMPLE) return; try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+const SAMPLES={
+architect:{name:"Maya",t:{O:4.5,C:4.2,E:3,A:3.2,S:2.6},d:{ideas:4.8,precision:4.2,autonomy:4,momentum:3,people:2.4}},
+connector:{name:"Jordan",t:{O:3,C:2.6,E:4.6,A:4.2,S:3.4},d:{people:4.8,momentum:4,ideas:3.4,autonomy:2.8,precision:2.2}},
+anchor:{name:"Sam",t:{O:2.4,C:4.4,E:2.2,A:3.4,S:4.6},d:{precision:4.8,momentum:4.2,autonomy:3.6,people:2.6,ideas:2.2}},
+catalyst:{name:"Riley",t:{O:4.6,C:2.2,E:4.4,A:3,S:3.4},d:{ideas:4.8,autonomy:4.4,people:3.8,momentum:3,precision:2}}
+};
+const SAMPLE=(()=>{const k=(new URLSearchParams(location.search).get("sample")||"").toLowerCase(); return SAMPLES[k]?Object.assign({key:k},SAMPLES[k]):null;})();
+function sampleAnswers(sp){ const lv=(avg,i)=>{const b=Math.floor(avg); return Math.min(5,b+(i%10<Math.round((avg-b)*10)?1:0));}; const seen={}, dseen={};
+return ITEMS.map(it=>{ if(it.kind==="t"){ const i=seen[it.t]=(seen[it.t]||0)+1; const v=lv(sp.t[it.t],i-1); return it.k>0?v:6-v; } const j=dseen[it.d]=(dseen[it.d]||0)+1; return lv(sp.d[it.d],j-1); });}
+if(SAMPLE){ S={name:SAMPLE.name, last:"", team:"", answers:sampleAnswers(SAMPLE), idx:ITEMS.length, done:true, unlocked:true, lead:null}; }
+else load();
 const $ = id => document.getElementById(id);
 const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
 const esc = s => String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -1194,6 +1220,7 @@ let si=0; pIntro.set(samples[0],true); showSample(0);
 setInterval(()=>{ if(userDriven||document.hidden||$("s-intro").hidden) return; si=(si+1)%samples.length; showSample(si);},4200);
 const screens=["intro","quiz","pause","results"];
 function show(name){
+if(SAMPLE && name!=="results"){ location.href="/"; return; }
 screens.forEach(s=>{$("s-"+s).hidden = s!==name;});
 $("chapters").hidden = !(name==="quiz"||name==="pause");
 $("nav").hidden = (name==="quiz"||name==="pause");
@@ -1211,7 +1238,6 @@ if(TEAM){ $("teamNote").hidden=false; $("teamNote").textContent=`You're taking t
 $("startForm").addEventListener("submit",e=>{e.preventDefault();
 const first=$("nameIn").value.trim(), last=$("lastIn").value.trim();
 if(!first){$("sErr").textContent="Add your first name to begin."; $("nameIn").focus(); return;}
-if(!last){$("sErr").textContent="Add your last name to begin."; $("lastIn").focus(); return;}
 $("sErr").textContent="";
 S={name:first, last, team:TEAM||S.team||"", answers:Array(ITEMS.length).fill(0), idx:0, done:false, unlocked:false, lead:null}; save();
 startQuiz();});
@@ -1285,13 +1311,15 @@ $("rTraits").innerHTML = ORDER.map(k=>`<div class="trait"><div class="nm">${TRAI
 requestAnimationFrame(()=>setTimeout(()=>$("rTraits").querySelectorAll("i[data-w]").forEach(i=>i.style.width=i.dataset.w+"%"),150));
 const dr=rankDrivers(sc.d);
 $("ghosts").innerHTML = [
-[`${TRAITS[ORDER[0]].name}, in depth`,"What your score means at work, how it shows up under pressure, and what to watch for."],
-[`Your top driver: ${DRIVERS[dr[0]].name}`,"The conditions where you do your best work, and the ones that quietly drain you."],
-["Your growth edge","The one trait with the most room to grow, and three habits to start this week."]
-].map(g=>`<div class="ghost"><h3>${esc(g[0])}</h3><p>${esc(g[1])} ${esc(abody)}</p></div>`).join("");
-$("gTitle").textContent = S.name?`${S.name}, there's a lot more here.`:"There's a lot more here.";
+[`Your top driver: ${DRIVERS[dr[0]].name}`,"All five work drivers ranked, with the conditions where you do your best work and the ones that quietly drain you."],
+["Your growth edge","The one trait with the most room to grow, why it matters in your role, and what it costs you when it goes unchecked."],
+["Three habits","Specific, small habits to start this week, written for your profile, plus a free 30-minute debrief if you want one."]
+].map(g=>`<div class="ghost"><h3>${esc(g[0])}</h3><p>${esc(g[1])}</p></div>`).join("");
+$("gTitle").textContent = S.name?`${S.name}, there's more in your report.`:"There's more in your report.";
 buildFull(sc,dr);
 if(S.unlocked){ unlockView(); }
+if(SAMPLE){ $("rEyebrow").textContent=`Sample report: ${SAMPLE.name}, a fictional person`; $("consultBtn").textContent="Take the assessment yourself"; $("consultBtn").onclick=(ev)=>{ev.stopImmediatePropagation(); location.href="/";}; $("retake").hidden=true; $("saveReport").hidden=true;
+ if(!$("sampleBar")){ const b=document.createElement("div"); b.id="sampleBar"; b.className="samplebar"; b.innerHTML='This is a sample report built from a made-up set of answers. <a href="/">Take the assessment</a> to get yours.'; $("s-results").prepend(b);} }
 }
 function buildFull(sc,dr){
 const t=sc.t;
@@ -1341,7 +1369,7 @@ $("gateForm").addEventListener("submit",async e=>{
 e.preventDefault();
 const name=S.name||"", email=$("gEmail").value.trim(), phone=$("gPhone").value.trim();
 if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){$("gErr").textContent="That email doesn't look complete. Check it and try again."; $("gEmail").focus(); return;}
-if(phone.replace(/\D/g,"").length<10){$("gErr").textContent="Add a phone number with area code."; $("gPhone").focus(); return;}
+if(phone && phone.replace(/\D/g,"").length<10){$("gErr").textContent="Add the full phone number with area code, or leave it blank."; $("gPhone").focus(); return;}
 $("gErr").textContent="";
 S.lead={name,email,phone,role:$("gRole").value.trim(),consult:$("gConsult").checked,createdAt:new Date().toISOString(),id:S.lead?.id};
 S.unlocked=true; save();
@@ -1351,7 +1379,7 @@ unlockView();
 $("full").scrollIntoView({behavior:reduce?"auto":"smooth"});
 });
 function consultDone(){ $("consultBtn").hidden=true; const ok=$("consultOk"); ok.hidden=false; ok.textContent=`Request received. We'll reach out to ${S.lead?.email||"you"} to find a time.`; }
-$("consultBtn").addEventListener("click",()=>{ if(!S.lead) return; S.lead.consult=true; save(); submitLead(leadRecord()); consultDone(); });
+$("consultBtn").addEventListener("click",()=>{ if(SAMPLE||!S.lead) return; S.lead.consult=true; save(); submitLead(leadRecord()); consultDone(); });
 $("retake").addEventListener("click",()=>{ S={name:S.name, last:S.last, answers:Array(ITEMS.length).fill(0), idx:0, done:false, unlocked:false, lead:null}; save(); $("lockedBlock").hidden=false; $("full").hidden=true; $("consultBtn").hidden=false; $("consultOk").hidden=true; $("resume").hidden=true; show("intro"); });
 $("saveReport").hidden=false;
 $("saveReport").addEventListener("click",()=>{
