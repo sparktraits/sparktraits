@@ -564,6 +564,18 @@ th{font-family:var(--mono);font-weight:500;font-size:11px;letter-spacing:.08em;t
   .team-actions .btn{text-decoration:none; flex:none; height:auto; min-height:0; width:auto; display:inline-flex; align-items:center; justify-content:center}
   .team-actions .btn{border-radius:999px; padding:14px 26px; font-size:16px}
   #rCode{display:none}
+  /* One-on-one guide */
+  .guide{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px; margin-top:24px}
+  .gcard{border:1px solid var(--line); border-radius:16px; padding:24px 26px; background:var(--surface)}
+  .gcard h3{margin:0 0 12px; font-size:19px; font-weight:600; letter-spacing:-0.01em}
+  .gcard ul{margin:0; padding-left:18px; display:grid; gap:10px; font-size:16px; line-height:1.5; color:var(--ink)}
+  .guide .gcard:last-child:nth-child(odd){grid-column:1/-1}
+  .gqs{margin-top:20px; border-radius:16px; padding:26px; background:var(--warm)}
+  .gqs h3{margin:0 0 12px; font-size:19px; font-weight:600}
+  .gqs ol{margin:0; padding-left:22px; display:grid; gap:10px; font-size:17px; line-height:1.5}
+  .glever{margin:18px 0 0; font-size:16px; line-height:1.5; color:var(--ink)}
+  .glever b{font-weight:600}
+  @media (max-width: 720px){ .guide{grid-template-columns:minmax(0,1fr)} }
   .team-form .ok{margin:6px 0 0; font-size:15px; color:var(--ink); word-break:break-all}
   @media (max-width: 720px){ .team-invite{grid-template-columns:minmax(0,1fr); gap:20px} }
   .bar .mark svg.logo{width:auto; height:30px}
@@ -908,7 +920,7 @@ th{font-family:var(--mono);font-weight:500;font-size:11px;letter-spacing:.08em;t
 <div class="gate">
 <div class="gatecard">
 <h3 id="gTitle">There's more in your report.</h3>
-<p>Get your five work drivers ranked, your biggest growth edge, and three habits to start this week. Free with your email.</p>
+<p>Get your five work drivers ranked, your biggest growth edge, three habits to start this week, and a one-on-one guide you can share with your manager. Free with your email.</p>
 <form class="gform" id="gateForm" novalidate>
 <label class="mono" for="gEmail">Email</label>
 <input class="field" id="gEmail" type="email" autocomplete="email" required maxlength="120">
@@ -935,8 +947,16 @@ th{font-family:var(--mono);font-weight:500;font-size:11px;letter-spacing:.08em;t
 <div class="bh"><h2>Your growth edge</h2><span class="mono" id="rEdgeTag"></span></div>
 <div class="edge">
 <div><h3 id="rEdgeTitle" style="font-size:30px;margin-bottom:12px"></h3><p id="rEdgeBody" style="color:var(--muted);margin:0;max-width:46ch"></p></div>
-<ol id="rEdgeSteps"></ol>
+<div><ol id="rEdgeSteps"></ol><p class="glever" id="rEdgeLever"></p></div>
 </div>
+</section>
+<section class="block" id="guideBlock">
+<div class="bh"><h2 id="gdTitle">Working with you</h2><span class="mono">One-on-one guide</span></div>
+<p class="note" style="margin-top:0">Written for your manager, from your traits and what drives you. It stays private unless you choose to share it.</p>
+<div class="guide" id="rGuide"></div>
+<div class="gqs"><h3>Three questions for your next one-on-one</h3><ol id="rGuideQs"></ol></div>
+<div class="team-actions" style="margin-top:20px"><button class="btn accent" id="guideCopy" type="button">Copy guide for my manager</button><a class="btn ghost" id="guideMail" href="#">Email it to my manager</a></div>
+<p class="ok" id="guideOk" role="status" hidden></p>
 </section>
 <div class="cta">
 <div>
@@ -1342,13 +1362,58 @@ const dr=rankDrivers(sc.d);
 $("ghosts").innerHTML = [
 [`Your top driver: ${DRIVERS[dr[0]].name}`,"All five work drivers ranked, with the conditions where you do your best work and the ones that quietly drain you."],
 ["Your growth edge","The one trait with the most room to grow, why it matters in your role, and what it costs you when it goes unchecked."],
-["Three habits","Specific, small habits to start this week, written for your profile, plus a free 30-minute debrief if you want one."]
+["Three habits and a one-on-one guide","Small habits to start this week, and a guide for your manager on how you work best. You decide whether to share it."]
 ].map(g=>`<div class="ghost"><h3>${esc(g[0])}</h3><p>${esc(g[1])}</p></div>`).join("");
 $("gTitle").textContent = S.name?`${S.name}, there's more in your report.`:"There's more in your report.";
 buildFull(sc,dr);
 if(S.unlocked){ unlockView(); }
 if(SAMPLE){ $("rEyebrow").textContent=`Sample report: ${SAMPLE.name}, a fictional person`; $("consultBtn").textContent="Take the assessment yourself"; $("consultBtn").onclick=(ev)=>{ev.stopImmediatePropagation(); location.href="/";}; $("retake").hidden=true; $("saveReport").hidden=true;
  if(!$("sampleBar")){ const b=document.createElement("div"); b.id="sampleBar"; b.className="samplebar"; b.innerHTML='This is a sample report built from a made-up set of answers. <a href="/">Take the assessment</a> to get yours.'; $("s-results").prepend(b);} }
+}
+
+const GUIDE_LIB = {
+fb:{
+E:{lo:"Share the topic ahead of time. {n} does their best thinking before a conversation, not during it, and may answer better in writing.", hi:"Talk it through live. {n} thinks out loud and will want some back and forth.", mid:"Live or in writing both work. For bigger topics, ask {n} which they'd prefer."},
+A:{lo:"Be direct and get to the point. {n} respects a clear message more than a softened one, and will push back if they disagree.", hi:"Start with what's working, then be specific about the change. {n} may agree in the room to keep the peace, so ask what they really think.", mid:"Be clear and kind in equal measure. {n} hears hard feedback well when the reason behind it is plain."},
+S:{lo:"Give feedback early in the week, in private, with one next step. Pressure lands harder on {n}, so keep the issue separate from the person.", hi:"{n} takes hard news calmly. Don't read calm as not caring, and say plainly how much it matters.", mid:"Keep it timely and specific. {n} handles feedback well when it comes with a clear next step."}
+},
+work:{
+C:{lo:"Break bigger work into short milestones with quick check-ins. {n} works best in bursts, not long plans.", hi:"Give the outcome and the deadline, and {n} will build the plan. Agree up front on what done looks like so they don't over-polish.", mid:"A clear goal and one midpoint check-in is usually enough for {n}."},
+O:{lo:"Give {n} work with a clear standard to hit. They'll make it reliable and keep it grounded.", hi:"Bring {n} in early, while the problem is still open. That's where they add the most.", mid:"{n} handles new problems and proven processes equally well. Give them a mix."}
+},
+drvWork:{ideas:"Rotate something new into their work each quarter.", people:"Pair them with others when you can. Long stretches of solo work wear them down.", precision:"Leave room to do it right. Rushed work costs them more than it looks.", momentum:"Show the finish line. Long projects need visible milestones to keep them going.", autonomy:"Give the what and the why, then let them decide the how."},
+energy:{ideas:"New problems where the answer isn't obvious yet", people:"Working closely with others and helping someone win", precision:"Getting the details right and doing work they're proud of", momentum:"Seeing things move and crossing work off", autonomy:"Control over how the work gets done"},
+drain:{ideas:"Repeating the same work with nothing new in it", people:"Long stretches of working alone", precision:"Being rushed into handing over work they know isn't ready", momentum:"Stalled projects and meetings that don't decide anything", autonomy:"Micromanagement and layers of approval"},
+press:{
+S:{lo:"{n} may worry ahead and spot risks before anyone else. Ask what's on their mind. It's often useful.", hi:"{n} stays level when things get tense. Check in anyway, since they won't always say when they're stretched.", mid:"{n} handles normal pressure fine. Watch for long stretches without a break."},
+A:{hi:"They may say yes to too much. Ask what they'd drop before you add more.", lo:"They can get blunt when stressed. Name the shared goal before a hard conversation."},
+C:{hi:"They may work late to meet their own standard. Say when good enough is enough."}
+},
+qDrv:{ideas:"What's something new you'd like to take on this quarter?", people:"Who do you work best with right now, and who do you wish you worked with more?", precision:"Where are we asking you to rush work you'd rather get right?", momentum:"What's stuck right now, and what would get it moving?", autonomy:"Where could I give you more room to decide how the work gets done?"},
+qEdge:{O:"Where could a new approach help, even a small one?", C:"What's one thing you'd like help keeping on track?", E:"Is there a meeting or conversation where you'd like to speak up more?", A:"Who on the team would you like a stronger working relationship with?", S:"What's weighing on you most right now?"},
+lever:{ideas:"Make it an experiment. Try one habit for two weeks and notice what changes.", people:"Do it with someone. Tell a teammate which habit you're trying and compare notes on Friday.", precision:"Set the standard first. Write down what doing this well looks like before you start.", momentum:"Track it. Mark each day you do the habit and watch the streak grow.", autonomy:"Make it yours. Pick the one habit that fits your week and skip the others for now."}
+};
+let GUIDE_TEXT="";
+function buildGuide(sc,dr,low){
+const t=sc.t, L=GUIDE_LIB, who=(S.name||"").trim(), n=who||"This person";
+const f=s=>s.split("{n}").join(n);
+const bandOf=k=>band(t[k]);
+const cards=[
+["How to give feedback",[f(L.fb.E[bandOf("E")]),f(L.fb.A[bandOf("A")]),f(L.fb.S[bandOf("S")])]],
+["How to hand off work",[f(L.work.C[bandOf("C")]),f(L.work.O[bandOf("O")]),L.drvWork[dr[0]]]],
+["What energizes them",[L.energy[dr[0]],L.energy[dr[1]]]],
+["What drains them",[L.drain[dr[0]],L.drain[dr[1]]]],
+["Under pressure",[f(L.press.S[bandOf("S")])].concat(bandOf("A")!=="mid"?[L.press.A[bandOf("A")]]:(bandOf("C")==="hi"?[L.press.C.hi]:[]))]
+];
+const third=bandOf("A")==="lo"?"Where do you disagree with how we're doing things right now?":bandOf("A")==="hi"?"Is there anything you've said yes to that you'd like to hand back?":bandOf("E")==="lo"?"Is there anything you'd rather tell me in writing?":"What's one thing I could do differently as your manager?";
+const qs=[L.qDrv[dr[0]],L.qEdge[low],third];
+$("gdTitle").textContent=who?`Working with ${who}`:"Working with you";
+$("rGuide").innerHTML=cards.map(([h,items])=>`<div class="gcard"><h3>${esc(h)}</h3><ul>${items.map(i=>`<li>${esc(i)}</li>`).join("")}</ul></div>`).join("");
+$("rGuideQs").innerHTML=qs.map(q=>`<li>${esc(q)}</li>`).join("");
+$("rEdgeLever").innerHTML=`<b>Because your top driver is ${esc(DRIVERS[dr[0]].name)}:</b> ${esc(L.lever[dr[0]])}`;
+GUIDE_TEXT=[`Working with ${who||"me"}: my Spark Traits one-on-one guide`,""]
+.concat(...cards.map(([h,items])=>[h.toUpperCase()].concat(items.map(i=>"- "+i),[""])))
+.concat(["THREE QUESTIONS FOR OUR NEXT ONE-ON-ONE"],qs.map((q,i)=>`${i+1}. ${q}`),["","Built on the Big Five. Take it yourself at https://sparktraits.com"]).join("\n");
 }
 function buildFull(sc,dr){
 const t=sc.t;
@@ -1362,6 +1427,7 @@ const low=[...ORDER].sort((a,b)=>t[a]-t[b])[0], [et,eb,steps]=EDGE[low];
 $("rEdgeTag").textContent=`${TRAITS[low].name} · ${t[low]}`;
 $("rEdgeTitle").textContent=et; $("rEdgeBody").textContent=eb;
 $("rEdgeSteps").innerHTML=steps.map(s=>`<li>${esc(s)}</li>`).join("");
+buildGuide(sc,dr,low);
 }
 function unlockView(){
 $("lockedBlock").hidden=true; $("full").hidden=false;
@@ -1450,6 +1516,11 @@ mail.addEventListener("click",e=>{ const u=link(); if(!u){ e.preventDefault(); r
 const body=`I took a 12-minute assessment that shows how each of us makes decisions, works with others and handles pressure. Take it here: ${u}\n\nYou get your own report and you choose what to share. I'd like everyone done by [date].`;
 mail.href=`mailto:?subject=${encodeURIComponent("Take this 12-minute team assessment")}&body=${encodeURIComponent(body)}`;
 track("team_email_opened"); });
+})();
+(function(){
+const c=$("guideCopy"), m=$("guideMail"), ok=$("guideOk"); if(!c) return;
+c.addEventListener("click",async()=>{ try{ await navigator.clipboard.writeText(GUIDE_TEXT); ok.textContent="Copied. Paste it into an email or chat to your manager."; }catch(_){ ok.textContent="Your browser blocked copying. Use Email it to my manager instead."; } ok.hidden=false; track("guide_copied"); });
+m.addEventListener("click",()=>{ m.href=`mailto:?subject=${encodeURIComponent("How I work best: my Spark Traits guide")}&body=${encodeURIComponent(GUIDE_TEXT)}`; track("guide_emailed"); });
 })();
 if(S.done){ results(); } else show("intro");
 addEventListener("resize",()=>{});
