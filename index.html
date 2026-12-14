@@ -551,6 +551,21 @@ th{font-family:var(--mono);font-weight:500;font-size:11px;letter-spacing:.08em;t
   .samplebar a{color:#fff; text-underline-offset:3px}
   /* Site-wide palette: carries the new look into the test and report screens */
   :root{--bg:#FFFFFF; --surface:#FFFFFF; --ink:#13233A; --muted:#5A6676; --line:#D9DDE3; --line-strong:#9AA3AF; --warm:#F3F4F6; --glow:#E9ECF0; --accent:#E04E14; --accent-deep:#B83D0E}
+  /* One palette on every screen: traits are ink, tints are neutral, orange is the only accent */
+  :root{--t-o:#13233A; --t-c:#13233A; --t-e:#13233A; --t-a:#13233A; --t-s:#13233A; --b-o:#E6E9ED; --b-c:#E6E9ED; --b-e:#E6E9ED; --b-a:#E6E9ED; --b-s:#E6E9ED}
+  /* One small-label style */
+  .mono,.dive h4,.drv .tag,th,.legend span,.facts li{font-size:12px; letter-spacing:.08em}
+  .cta h2 em{font-style:normal}
+  /* Bring your team */
+  .team-invite{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:40px; align-items:start}
+  .team-invite p.lead{margin:0; color:var(--muted); font-size:17px; max-width:46ch}
+  .team-form{display:grid; gap:10px}
+  .team-actions{display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin-top:6px}
+  .team-actions .btn{text-decoration:none; flex:none; height:auto; min-height:0; width:auto; display:inline-flex; align-items:center; justify-content:center}
+  .team-actions .btn{border-radius:999px; padding:14px 26px; font-size:16px}
+  #rCode{display:none}
+  .team-form .ok{margin:6px 0 0; font-size:15px; color:var(--ink); word-break:break-all}
+  @media (max-width: 720px){ .team-invite{grid-template-columns:minmax(0,1fr); gap:20px} }
   .bar .mark svg.logo{width:auto; height:30px}
   .bar .nav{gap:28px}
   .bar .nav a:not(.btn){font-size:15px; color:var(--ink-2)}
@@ -785,7 +800,7 @@ th{font-family:var(--mono);font-weight:500;font-size:11px;letter-spacing:.08em;t
       </div>
       <div class="list">
         <div class="item"><h3>Research-based items</h3><p>Statements come from the public-domain International Personality Item Pool, the Big-Five Factor Markers developed by Lewis Goldberg (1992).</p></div>
-        <div class="item"><h3>Clear scoring</h3><p>Each trait is scored from 0 to 100. No types, no boxes, no four-letter codes.</p></div>
+        <div class="item"><h3>Clear scoring</h3><p>Each trait is scored from 0 to 100. Your report names a pattern from your top two traits, but the five scores are what you work from. No four-letter codes.</p></div>
         <div class="item"><h3>Work drivers</h3><div><p>A short custom scale that adds what the Big Five leaves out: the conditions that keep people motivated at work. Everyone gets all five, ranked.</p>
           <ul class="drivers-list">
             <li><b>Novelty</b><span>New problems where the answer isn't obvious yet.</span></li>
@@ -925,19 +940,31 @@ th{font-family:var(--mono);font-weight:500;font-size:11px;letter-spacing:.08em;t
 </section>
 <div class="cta">
 <div>
-<p class="mono" style="color:inherit;opacity:.7">One-on-one debrief</p>
+<p class="mono" style="color:inherit;opacity:.7">Free debrief</p>
 <h2>A report tells you who you are. <em>A conversation</em> shows you what to do with it.</h2>
 </div>
 <div>
 <ul>
-<li>Walk through your profile with a coach in 30 minutes</li>
-<li>Map your traits to your current role and team</li>
-<li>Leave with a plan for the next 90 days</li>
+<li>A free 30-minute video call</li>
+<li>Walk through your results, or your whole team's side by side</li>
+<li>Decide what to do with them</li>
 </ul>
 <button class="btn" id="consultBtn" type="button">Request my free debrief</button>
 <p class="ok" id="consultOk" hidden></p>
 </div>
 </div>
+<section class="block" id="teamBlock">
+<div class="bh"><h2>Bring your team</h2><span class="mono">Free team debrief</span></div>
+<div class="team-invite">
+<p class="lead">Send your team one link. Each person takes it on their own time, gets their own report and chooses what to share. Then we put everyone side by side in a free 30-minute debrief.</p>
+<form class="team-form" id="teamForm" novalidate>
+<label class="mono" for="teamName">Team name</label>
+<input class="field" id="teamName" maxlength="60" placeholder="Marketing team" autocomplete="organization">
+<div class="team-actions"><button class="btn accent" type="submit">Copy team link</button><a class="btn ghost" id="teamEmail" href="#">Email my team</a></div>
+<p class="ok" id="teamOk" role="status" hidden></p>
+</form>
+</div>
+</section>
 <div class="tools">
 <button class="btn ghost" id="saveReport" type="button" hidden>Save my report</button>
 <button class="btn ghost" id="retake" type="button">Retake the assessment</button>
@@ -950,11 +977,11 @@ th{font-family:var(--mono);font-weight:500;font-size:11px;letter-spacing:.08em;t
 const BRAND = "Spark Traits";
 let isOwner=false;
 const TRAITS = {
-O:{name:"Openness", sub:"Ideas and imagination", lo:"Grounded", hi:"Idea-driven", c:"--t-o"},
-C:{name:"Conscientiousness", sub:"Order and follow-through", lo:"Spontaneous", hi:"Disciplined", c:"--t-c"},
-E:{name:"Extraversion", sub:"Social energy", lo:"Reserved", hi:"Outgoing", c:"--t-e"},
-A:{name:"Agreeableness", sub:"Warmth and cooperation", lo:"Direct", hi:"Warm", c:"--t-a"},
-S:{name:"Steadiness", sub:"Emotional stability", lo:"Sensitive", hi:"Even-keeled", c:"--t-s"}
+O:{name:"Openness", sub:"Ideas and imagination", lo:"Prefers the proven", hi:"Seeks the new", c:"--t-o"},
+C:{name:"Conscientiousness", sub:"Order and follow-through", lo:"Flexible, improvises", hi:"Structured, exacting", c:"--t-c"},
+E:{name:"Extraversion", sub:"Social energy", lo:"Reserved, reflective", hi:"Outgoing, energized by people", c:"--t-e"},
+A:{name:"Agreeableness", sub:"Warmth and cooperation", lo:"Direct, challenging", hi:"Accommodating, cooperative", c:"--t-a"},
+S:{name:"Emotional stability", sub:"Calm under pressure", lo:"Reactive under pressure", hi:"Steady under pressure", c:"--t-s"}
 };
 const ORDER = ["O","C","E","A","S"];
 const IPIP = [
@@ -1034,7 +1061,7 @@ O:["Stretch toward new ideas","Openness is your lowest score. You don't need to 
 C:["Build a little more structure","Conscientiousness is your lowest score. Light, flexible systems will help your strengths land more reliably.",["Write tomorrow's top three tasks before you close the laptop.","Keep every commitment in one list instead of in your head.","Set a good-enough bar before you start, so you know when you're done."]],
 E:["Make your thinking visible","Extraversion is your lowest score. Your ideas are valuable, and a few small habits will make sure people hear them.",["Send a short written point of view before key meetings.","Book one informal conversation a week with someone outside your team.","Speak in the first ten minutes of a meeting, even briefly."]],
 A:["Let people see the care","Agreeableness is your lowest score. Your directness is an asset, and a bit more warmth will help it travel further.",["Before giving feedback, name what you want for the other person.","Ask how a decision lands before you move on.","Thank someone specifically, in writing, once a week."]],
-S:["Protect your energy","Steadiness is your lowest score. You feel pressure more than most, which also means you see risk early. A few routines can keep it from wearing you down.",["When a worry shows up, name it, then name the next small action.","Block recovery time after high-stakes days.","Keep a short list of past problems you handled well, and reread it."]]
+S:["Protect your energy","Emotional stability is your lowest score. You feel pressure more than most, which also means you see risk early. A few routines can keep it from wearing you down.",["When a worry shows up, name it, then name the next small action.","Block recovery time after high-stakes days.","Keep a short list of past problems you handled well, and reread it."]]
 };
 const PAUSES = {
 15:["Part 2 of 4","A quarter of the way there.","Keep going with your first instinct. It's usually the most accurate answer."],
@@ -1042,6 +1069,7 @@ const PAUSES = {
 45:["Part 4 of 4","Last stretch.","Fifteen statements left. About three minutes."]
 };
 const KEY = "sparktraits.v1";
+function track(name,params){ try{ if(window.gtag) gtag("event",name,params||{}); if(window.clarity) clarity("event",name); }catch(e){} }
 let S = {name:"", answers:Array(ITEMS.length).fill(0), idx:0, done:false, unlocked:false, lead:null};
 function load(){try{const r=JSON.parse(localStorage.getItem(KEY)||"null"); if(r&&Array.isArray(r.answers)&&r.answers.length===ITEMS.length) S=Object.assign(S,r);}catch(e){}}
 function save(){if(typeof SAMPLE!=="undefined"&&SAMPLE) return; try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
@@ -1130,7 +1158,7 @@ p.anchors=ORDER.map((k,i)=>{const a=i/5*TAU-Math.PI/2, rr=R*(0.22+0.74*p.cur[k]/
 const wob=reduce?0:Math.sin(p.t*0.8+i*1.7)*R*0.012; return {x:cx+Math.cos(a)*(rr+wob), y:cy+Math.sin(a)*(rr+wob), a, c:cols[i]};});
 const ptr=p.ptr, RR=R*RING;
 p.ripples.forEach(r=>r.t+=dt); p.ripples=p.ripples.filter(r=>r.t<1.4);
-const halo=ctx.createRadialGradient(cx,cy,RR*0.6,cx,cy,RR*1.35); halo.addColorStop(0,hexA(accent,prog?.06:.12)); halo.addColorStop(1,hexA(accent,0));
+const halo=ctx.createRadialGradient(cx,cy,RR*0.6,cx,cy,RR*1.35); halo.addColorStop(0,hexA(ink,prog?.03:.05)); halo.addColorStop(1,hexA(accent,0));
 ctx.fillStyle=halo; ctx.fillRect(0,0,w,h);
 const tints=["--b-o","--b-c","--b-e","--b-a","--b-s"].map(v=>css(v));
 ctx.save(); ctx.beginPath(); ctx.arc(cx,cy,RR,0,TAU); ctx.clip();
@@ -1163,9 +1191,9 @@ ctx.lineWidth=2.5; ctx.strokeStyle=css("--surface"); ctx.stroke();
 if(p.labels){
 const k=ORDER[i], lx=cx+Math.cos(a.a)*(R*RING+30), ly=cy+Math.sin(a.a)*(R*RING+30);
 ctx.textAlign="center"; ctx.textBaseline="middle";
-ctx.font="600 10px 'Helvetica Neue', Helvetica, Arial, sans-serif"; const nm=w<520?TRAITS[k].name.slice(0,w<420?5:8).toUpperCase()+(w<520?".":""):TRAITS[k].name.toUpperCase();
-const half=ctx.measureText(nm).width/2+2, lxc=Math.max(half,Math.min(w-half,lx));
-ctx.fillStyle=ink; ctx.fillText(nm,lxc,ly-8);
+const fs=w<420?9:10; ctx.font=`600 ${fs}px 'Helvetica Neue', Helvetica, Arial, sans-serif`; const full=TRAITS[k].name.toUpperCase(), lines=(w<520&&full.includes(" "))?full.split(" "):[full];
+const half=Math.max(...lines.map(s=>ctx.measureText(s).width))/2+2, lxc=Math.max(half,Math.min(w-half,lx));
+ctx.fillStyle=ink; lines.forEach((s,j)=>ctx.fillText(s,lxc,ly-8-(lines.length-1-j)*(fs+2)));
 ctx.fillStyle=a.c; ctx.font="600 15px 'Helvetica Neue', Helvetica, Arial, sans-serif"; ctx.fillText(String(Math.round(p.target[k])),lxc,ly+9);
 }
 });
@@ -1179,8 +1207,8 @@ ctx.textAlign="center"; ctx.textBaseline="middle"; ctx.fillStyle=ink;
 ctx.font=`700 ${Math.round(w<260?Math.min(13,cr*0.8):Math.min(cr*0.62,22))}px 'Helvetica Neue', Helvetica, Arial, sans-serif`; ctx.fillText(Math.round(done*100)+"%",cx,cy-(w<260?0:cr*0.2));
 if(w>=260){ ctx.font="600 10px 'Helvetica Neue', Helvetica, Arial, sans-serif"; ctx.font=`600 ${Math.round(Math.min(10,cr*0.3))}px 'Helvetica Neue', Helvetica, Arial, sans-serif`; ctx.fillStyle=muted; ctx.fillText("DONE",cx,cy+cr*0.42); }
 p.anchors.forEach((a,i)=>{ const k=ORDER[i], cs=Math.cos(a.a), sn=Math.sin(a.a);
-if(w<260){ const lr=R*RING+18; ctx.font=LBLFONT; ctx.textAlign="center"; ctx.fillStyle=prog.per[k]?cols[i]:muted; ctx.fillText(k,cx+cs*lr,cy+sn*lr); return; }
-if(w<440){ const lr=R*RING+30, ax=cx+cs*lr, ay=cy+sn*lr; ctx.textAlign="center"; ctx.textBaseline="middle"; ctx.font="700 13px 'Helvetica Neue', Helvetica, Arial, sans-serif"; ctx.fillStyle=prog.per[k]?cols[i]:muted; ctx.fillText(k,ax,ay-6);
+if(w<260){ const lr=R*RING+18; ctx.font="600 8px 'Helvetica Neue', Helvetica, Arial, sans-serif"; ctx.textAlign="center"; ctx.fillStyle=prog.per[k]?cols[i]:muted; const ls=TRAITS[k].name.toUpperCase().split(" "), hw=Math.max(...ls.map(x=>ctx.measureText(x).width))/2+2, lx2=Math.max(hw,Math.min(w-hw,cx+cs*lr)); ls.forEach((x,j)=>ctx.fillText(x,lx2,cy+sn*lr-(ls.length-1-j)*9)); return; }
+if(w<440){ const lr=R*RING+30, ax=cx+cs*lr, ay=cy+sn*lr; ctx.textAlign="center"; ctx.textBaseline="middle"; ctx.font="600 9px 'Helvetica Neue', Helvetica, Arial, sans-serif"; ctx.fillStyle=prog.per[k]?cols[i]:muted; const s=TRAITS[k].name.toUpperCase(), hw=ctx.measureText(s).width/2+2; ctx.fillText(s,Math.max(hw,Math.min(w-hw,ax)),ay-6);
 const bw=10*4+9*1.5, bx=Math.max(2,Math.min(w-bw-2,ax-bw/2)); for(let j=0;j<10;j++){ ctx.fillStyle=j<prog.per[k]?cols[i]:hexA(ink,.13); ctx.fillRect(bx+j*5.5,ay+5,4,4); } return; }
 const lr=R*RING+20, side=Math.abs(cs)>0.5?Math.sign(cs):0;
 const ax=cx+cs*lr, ay=cy+sn*lr+(sn<-0.9?-14:(sn>0.5?10:0));
@@ -1240,6 +1268,7 @@ const first=$("nameIn").value.trim(), last=$("lastIn").value.trim();
 if(!first){$("sErr").textContent="Add your first name to begin."; $("nameIn").focus(); return;}
 $("sErr").textContent="";
 S={name:first, last, team:TEAM||S.team||"", answers:Array(ITEMS.length).fill(0), idx:0, done:false, unlocked:false, lead:null}; save();
+track("quiz_start",TEAM?{team:TEAM}:{});
 startQuiz();});
 $("resumeBtn").addEventListener("click",()=>{ if(!S.name&&$("nameIn").value.trim()) S.name=$("nameIn").value.trim(); startQuiz();});
 $("scale").innerHTML=LABELS.map((l,i)=>`<button type="button" class="opt" role="radio" aria-checked="false" data-v="${i+1}"><span class="dot"></span><span>${l}</span><kbd>${i+1}</kbd></button>`).join("");
@@ -1283,7 +1312,7 @@ if(/^[1-5]$/.test(e.key)) answer(+e.key);
 else if(e.key==="Backspace"||e.key==="ArrowLeft"){ if(S.idx>0){ e.preventDefault(); goBack(); } }
 });
 function pause(at){
-const [eb,ti,bo]=PAUSES[at];
+const [eb,ti,bo]=PAUSES[at]; track("quiz_"+Math.round(at/ITEMS.length*100));
 $("pEyebrow").textContent=eb; $("pTitle").textContent=ti; $("pBody").textContent=bo;
 $("pBtn").hidden=false; $("steps").hidden=true; $("pBody").hidden=false;
 feed(pPause); pPause.cur=Object.assign({},pPause.target); show("pause"); setChapters(); $("pBtn").focus({preventScroll:true});
@@ -1295,7 +1324,7 @@ $("pBody").hidden=true; $("pBtn").hidden=true; $("steps").hidden=false;
 const lis=[...$("steps").children]; lis.forEach(l=>l.classList.remove("on"));
 feed(pPause); show("pause");
 lis.forEach((l,i)=>setTimeout(()=>l.classList.add("on"),350+i*600));
-setTimeout(results,reduce?400:3000);
+track("quiz_complete"); setTimeout(results,reduce?400:3000);
 }
 function results(){
 const sc=score(S.answers), t=sc.t, key=archetype(t), [aname,abody]=ARCH[key];
@@ -1353,7 +1382,7 @@ async function notify(subject,fields){
 try{ const r=await fetch(NOTIFY,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(Object.assign({_subject:subject,_template:"table",_captcha:"false"},fields,{Page:location.href,Sent:new Date().toLocaleString()})),keepalive:true}); return r.ok; }
 catch(e){ return false; }
 }
-const LBL={firstname:"First name",lastname:"Last name",email:"Email",phone:"Phone",jobtitle:"Role",spark_team:"Team",spark_debrief_requested:"Wants a debrief",spark_profile:"Profile",spark_openness:"Openness",spark_conscientiousness:"Conscientiousness",spark_extraversion:"Extraversion",spark_agreeableness:"Agreeableness",spark_steadiness:"Steadiness",spark_top_driver:"Top driver",spark_second_driver:"Second driver",spark_growth_edge:"Growth edge"};
+const LBL={firstname:"First name",lastname:"Last name",email:"Email",phone:"Phone",jobtitle:"Role",spark_team:"Team",spark_debrief_requested:"Wants a debrief",spark_profile:"Profile",spark_openness:"Openness",spark_conscientiousness:"Conscientiousness",spark_extraversion:"Extraversion",spark_agreeableness:"Agreeableness",spark_steadiness:"Emotional stability",spark_top_driver:"Top driver",spark_second_driver:"Second driver",spark_growth_edge:"Growth edge"};
 async function submitLead(rec){
 if($("gWebsite")&&$("gWebsite").value) return true; // honeypot
 const f={}; Object.entries(rec).forEach(([k,v])=>f[LBL[k]||k]=String(v));
@@ -1372,14 +1401,14 @@ if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){$("gErr").textContent="That ema
 if(phone && phone.replace(/\D/g,"").length<10){$("gErr").textContent="Add the full phone number with area code, or leave it blank."; $("gPhone").focus(); return;}
 $("gErr").textContent="";
 S.lead={name,email,phone,role:$("gRole").value.trim(),consult:$("gConsult").checked,createdAt:new Date().toISOString(),id:S.lead?.id};
-S.unlocked=true; save();
+S.unlocked=true; save(); track("gate_submit"); if(S.lead.consult) track("debrief_requested");
 $("rEyebrow").textContent=`${S.name}'s profile`;
 submitLead(leadRecord());
 unlockView();
 $("full").scrollIntoView({behavior:reduce?"auto":"smooth"});
 });
 function consultDone(){ $("consultBtn").hidden=true; const ok=$("consultOk"); ok.hidden=false; ok.textContent=`Request received. We'll reach out to ${S.lead?.email||"you"} to find a time.`; }
-$("consultBtn").addEventListener("click",()=>{ if(SAMPLE||!S.lead) return; S.lead.consult=true; save(); submitLead(leadRecord()); consultDone(); });
+$("consultBtn").addEventListener("click",()=>{ if(SAMPLE||!S.lead) return; S.lead.consult=true; save(); track("debrief_requested"); submitLead(leadRecord()); consultDone(); });
 $("retake").addEventListener("click",()=>{ S={name:S.name, last:S.last, answers:Array(ITEMS.length).fill(0), idx:0, done:false, unlocked:false, lead:null}; save(); $("lockedBlock").hidden=false; $("full").hidden=true; $("consultBtn").hidden=false; $("consultOk").hidden=true; $("resume").hidden=true; show("intro"); });
 $("saveReport").hidden=false;
 $("saveReport").addEventListener("click",()=>{
@@ -1407,9 +1436,25 @@ if(ok){ $("contactForm").querySelectorAll("input,textarea").forEach(x=>x.value="
 else { $("cErr").textContent="Your message didn't send. Email hello@sparktraits.com instead."; }
 $("cBtn").disabled=false;
 });
+(function(){
+const lb=$("lockedBlock"); if(lb&&"IntersectionObserver" in window){ const io=new IntersectionObserver(es=>{ if(es.some(e=>e.isIntersecting)&&!S.unlocked&&!SAMPLE){ track("gate_view"); io.disconnect(); } },{threshold:.4}); io.observe(lb); }
+const f=$("teamForm"); if(!f) return;
+const nameIn=$("teamName"), ok=$("teamOk"), mail=$("teamEmail");
+if(S.team) nameIn.value=S.team;
+const link=()=>{ const t=nameIn.value.replace(/[^\w .&'-]/g,"").trim().slice(0,60); return t?`${location.origin}/?team=${encodeURIComponent(t)}`:""; };
+const need=()=>{ ok.hidden=false; ok.textContent="Add a team name first."; nameIn.focus(); };
+f.addEventListener("submit",async e=>{ e.preventDefault(); const u=link(); if(!u) return need();
+try{ await navigator.clipboard.writeText(u); ok.textContent="Copied. Your team link: "+u; }catch(_){ ok.textContent="Your team link: "+u; }
+ok.hidden=false; track("team_link_copied"); });
+mail.addEventListener("click",e=>{ const u=link(); if(!u){ e.preventDefault(); return need(); }
+const body=`I took a 12-minute assessment that shows how each of us makes decisions, works with others and handles pressure. Take it here: ${u}\n\nYou get your own report and you choose what to share. I'd like everyone done by [date].`;
+mail.href=`mailto:?subject=${encodeURIComponent("Take this 12-minute team assessment")}&body=${encodeURIComponent(body)}`;
+track("team_email_opened"); });
+})();
 if(S.done){ results(); } else show("intro");
 addEventListener("resize",()=>{});
 })();
+
 </script>
 <script>
 document.documentElement.classList.add('js');
