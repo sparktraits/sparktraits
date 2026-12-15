@@ -1,0 +1,25 @@
+# Spark Traits
+
+> Spark Traits is a free Big Five team personality assessment for managers. Each person answers 60 statements in about twelve minutes and gets a plain-language report with scores from 0 to 100 on openness, conscientiousness, extraversion, agreeableness and emotional stability, plus five ranked work drivers. Managers get a team view of everyone who opts in and a free 30-minute debrief. It's free during early access.
+
+Key facts:
+- Model: the Big Five (five-factor model). Trait statements come from the public-domain IPIP Big-Five Factor Markers (Goldberg, 1992). A short custom scale adds five work drivers: novelty, connection, craft, progress and ownership.
+- Length: 60 statements, about 12 minutes.
+- Scoring: each trait from 0 to 100 on its own scale (not percentiles). A named pattern, such as The Architect or The Connector, appears only when two traits clearly lead; otherwise the profile is reported as balanced.
+- Privacy: nobody sees individual answers. Each person sees their report first and opts in before their results go into a team view.
+- Use: development, coaching and team conversations. Not for hiring, pay or promotion decisions.
+- Price: free during early access; per-person team plans planned for 2027.
+- Contact: info@sparktraits.com
+
+## Pages
+- [Home and assessment](https://sparktraits.com/): take the free assessment and see a sample team view
+- [Team personality assessment](https://sparktraits.com/team-personality-assessment): how managers use Spark Traits with a team
+- [Free Big Five personality test](https://sparktraits.com/big-five-personality-test): how the test works, where the Big Five came from, how to read scores
+- [The Big Five personality traits](https://sparktraits.com/big-five-personality-traits): plain-language guide to all five traits at work
+- [Openness at work](https://sparktraits.com/openness-at-work)
+- [Conscientiousness at work](https://sparktraits.com/conscientiousness-at-work)
+- [Extraversion at work](https://sparktraits.com/extraversion-at-work)
+- [Agreeableness at work](https://sparktraits.com/agreeableness-at-work)
+- [Emotional stability at work](https://sparktraits.com/emotional-stability-at-work)
+- [Sample report](https://sparktraits.com/?sample=architect)
+- [Privacy](https://sparktraits.com/privacy.html)

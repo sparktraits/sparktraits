@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Spark Traits | Understand your team</title>
-<meta name="description" content="A 12-minute assessment built on the Big Five that shows how each person on your team decides, works with others and handles pressure, plus a view of the whole team.">
+<title>Spark Traits | Free Team Personality Assessment (Big Five)</title>
+<meta name="description" content="A free team personality assessment built on the Big Five. In about twelve minutes, see how each person on your team decides, works with others and handles pressure, plus a view of the whole team.">
 <link rel="canonical" href="https://sparktraits.com/">
 <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
@@ -18,6 +18,111 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="google-site-verification" content="AFKAdfi2W3gtqaJasyr0Qyl217fKiSC3w0D3LwUFHhs">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://sparktraits.com/#org",
+   "name": "Spark Traits",
+   "url": "https://sparktraits.com/",
+   "logo": "https://sparktraits.com/apple-touch-icon.png",
+   "email": "info@sparktraits.com",
+   "founder": {
+    "@type": "Person",
+    "name": "Andrew Keogler"
+   },
+   "sameAs": [
+    "https://www.linkedin.com/company/sparktraits/"
+   ]
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://sparktraits.com/#website",
+   "url": "https://sparktraits.com/",
+   "name": "Spark Traits",
+   "publisher": {
+    "@id": "https://sparktraits.com/#org"
+   },
+   "inLanguage": "en-US"
+  },
+  {
+   "@type": "WebApplication",
+   "@id": "https://sparktraits.com/#app",
+   "name": "Spark Traits",
+   "url": "https://sparktraits.com/",
+   "applicationCategory": "BusinessApplication",
+   "operatingSystem": "Web",
+   "description": "A free Big Five team personality assessment. Each person gets a plain-language report; managers get a team view of how everyone decides, works together and handles pressure.",
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD",
+    "description": "Free during early access"
+   },
+   "publisher": {
+    "@id": "https://sparktraits.com/#org"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://sparktraits.com/#faq",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "What is Spark Traits?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Spark Traits is a free Big Five personality assessment for teams. Each person answers 60 statements in about twelve minutes and gets a plain-language report. Managers get a team view of how everyone decides, works together and handles pressure."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is Spark Traits free?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. It's free while it's in early access, including every assessment, every report, the team view and a 30-minute debrief. Paid team plans, priced per person, are planned for 2027."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What personality model does Spark Traits use?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The Big Five, the most widely studied model of personality in psychology. The trait statements come from the public-domain IPIP Big-Five Factor Markers (Goldberg, 1992). A short custom scale adds five work drivers."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How is it different from Myers-Briggs or DISC?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Myers-Briggs and DISC sort people into types. Spark Traits scores each of the five traits from 0 to 100, so it keeps the detail that type labels throw away."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can managers see their team's answers?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. Nobody sees individual answers. Each person sees their report first and decides whether to add their results to the team view."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can Spark Traits be used for hiring?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. It's built for development, coaching and team conversations, not hiring, pay or promotion decisions."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
 <style>body{margin:0}a{color:inherit}</style>
 <!-- Google tag (GA4 stream G-RLNM2S94Z8) -->
 <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-P8DKZF3W"></script>
@@ -652,6 +757,8 @@ th{font-family:var(--mono);font-weight:500;font-size:11px;letter-spacing:.08em;t
   .tools{padding-top:28px}
   .tools .btn{height:auto; min-height:0; width:auto; flex:none; align-self:flex-start; border-radius:999px; padding:14px 26px; font-size:16px}
   .tools-ok{margin:-36px 0 56px; font-size:15px; color:var(--ink)}
+  #s-intro footer nav.guides{grid-column:1/-1; flex-wrap:wrap; gap:8px 20px}
+  #s-intro .x-intro a, #s-intro #faq .x-intro a{color:var(--ink); text-underline-offset:3px}
   /* Save as PDF */
   @media print{
     .bar, .tools, .tools-ok, .cta, #teamBlock, #lockedBlock, .team-actions, #guideOk, .samplebar, #s-intro, #s-quiz, #s-pause{display:none !important}
@@ -883,7 +990,7 @@ th{font-family:var(--mono);font-weight:500;font-size:11px;letter-spacing:.08em;t
     <div class="x-wrap split">
       <div>
         <h2>Built on established science</h2>
-        <p class="x-intro">The Big Five is the most widely studied model of personality in psychology. We use it because it has decades of research behind it.</p>
+        <p class="x-intro">The Big Five is the most widely studied model of personality in psychology. We use it because it has decades of research behind it. <a href="/big-five-personality-test">How our Big Five test works</a>.</p>
       </div>
       <div class="list">
         <div class="item"><h3>Research-based items</h3><p>Statements come from the public-domain International Personality Item Pool, the Big-Five Factor Markers developed by Lewis Goldberg (1992).</p></div>
@@ -898,6 +1005,18 @@ th{font-family:var(--mono);font-weight:500;font-size:11px;letter-spacing:.08em;t
           </ul></div></div>
         <div class="item"><h3>Shared with consent</h3><p>Each person sees their own report first. Their results go into a team view only if they opt in, and nobody sees their individual answers.</p></div>
         <div class="item"><h3>For development</h3><p>Spark Traits is built for coaching, development and team conversations. It is not designed for hiring or promotion decisions.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="x-block" id="faq">
+    <div class="x-wrap split">
+      <div>
+        <h2>Questions</h2>
+        <p class="x-intro">Want the details? Read our guides to the <a href="/team-personality-assessment">team personality assessment</a>, the <a href="/big-five-personality-test">free Big Five test</a> and <a href="/big-five-personality-traits">the five traits at work</a>.</p>
+      </div>
+      <div class="list">
+        <div class="item"><h3>What is Spark Traits?</h3><p>Spark Traits is a free Big Five personality assessment for teams. Each person answers 60 statements in about twelve minutes and gets a plain-language report. Managers get a team view of how everyone decides, works together and handles pressure.</p></div><div class="item"><h3>Is Spark Traits free?</h3><p>Yes. It's free while it's in early access, including every assessment, every report, the team view and a 30-minute debrief. Paid team plans, priced per person, are planned for 2027.</p></div><div class="item"><h3>What personality model does Spark Traits use?</h3><p>The Big Five, the most widely studied model of personality in psychology. The trait statements come from the public-domain IPIP Big-Five Factor Markers (Goldberg, 1992). A short custom scale adds five work drivers.</p></div><div class="item"><h3>How is it different from Myers-Briggs or DISC?</h3><p>Myers-Briggs and DISC sort people into types. Spark Traits scores each of the five traits from 0 to 100, so it keeps the detail that type labels throw away.</p></div><div class="item"><h3>Can managers see their team's answers?</h3><p>No. Nobody sees individual answers. Each person sees their report first and decides whether to add their results to the team view.</p></div><div class="item"><h3>Can Spark Traits be used for hiring?</h3><p>No. It's built for development, coaching and team conversations, not hiring, pay or promotion decisions.</p></div>
       </div>
     </div>
   </section>
@@ -962,6 +1081,16 @@ th{font-family:var(--mono);font-weight:500;font-size:11px;letter-spacing:.08em;t
       <a href="#about">About</a>
       <a href="#contact">Contact</a>
       <a href="/privacy.html">Privacy</a>
+    </nav>
+    <nav aria-label="Guides" class="guides">
+      <a href="/team-personality-assessment">Team personality assessment</a>
+      <a href="/big-five-personality-test">Free Big Five test</a>
+      <a href="/big-five-personality-traits">The Big Five traits</a>
+      <a href="/openness-at-work">Openness</a>
+      <a href="/conscientiousness-at-work">Conscientiousness</a>
+      <a href="/extraversion-at-work">Extraversion</a>
+      <a href="/agreeableness-at-work">Agreeableness</a>
+      <a href="/emotional-stability-at-work">Emotional stability</a>
     </nav>
     <p class="cite">&copy; 2026 Spark Traits. Trait items adapted from the IPIP Big-Five Factor Markers (Goldberg, 1992), public domain. Work drivers scale is our own.</p>
   </div>
