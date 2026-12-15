@@ -1678,17 +1678,12 @@ document.documentElement.classList.add('js');
   // Scroll-linked parallax
   (function(){
     if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    var hero = document.querySelector('.x-hero'), copy = hero.querySelector('.hero-copy');
-    var speeds = [].slice.call(document.querySelectorAll('[data-speed]'));
+        var speeds = [].slice.call(document.querySelectorAll('[data-speed]'));
     var zooms = [].slice.call(document.querySelectorAll('[data-zoom]'));
     var ticking = false;
     function update(){
       ticking = false;
-      var vh = window.innerHeight, y = window.scrollY, hh = hero.offsetHeight;
-      if (y < hh && window.innerWidth >= 960){
-        copy.style.transform = 'translate3d(0,' + (y*0.15).toFixed(1) + 'px,0)';
-        copy.style.opacity = Math.max(0, 1 - y/(hh*0.85)).toFixed(3);
-      }
+      var vh = window.innerHeight;
       var narrow = window.innerWidth < 960;
       speeds.forEach(function(el){
         if (narrow){ el.style.transform = ''; return; }
