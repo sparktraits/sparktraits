@@ -759,9 +759,11 @@ th{font-family:var(--mono);font-weight:500;font-size:11px;letter-spacing:.08em;t
   .tools-ok{margin:-36px 0 56px; font-size:15px; color:var(--ink)}
   #s-intro footer nav.guides{grid-column:1/-1; flex-wrap:wrap; gap:8px 20px}
   #s-intro .x-intro a, #s-intro #faq .x-intro a{color:var(--ink); text-underline-offset:3px}
+  .lead-warn{background:#FFF4EE; border:1px solid #F3C7B2; color:var(--ink); border-radius:14px; padding:14px 18px; margin:0 0 24px; font-size:15px; line-height:1.5}
+  .lead-warn a{color:var(--spark-text); font-weight:600}
   /* Save as PDF */
   @media print{
-    .bar, .tools, .tools-ok, .cta, #teamBlock, #lockedBlock, .team-actions, #guideOk, .samplebar, #s-intro, #s-quiz, #s-pause{display:none !important}
+    .bar, .tools, .tools-ok, .lead-warn, .cta, #teamBlock, #lockedBlock, .team-actions, #guideOk, .samplebar, #s-intro, #s-quiz, #s-pause{display:none !important}
     #full{display:block !important}
     .screen{animation:none !important}
     body{background:#fff}
@@ -1063,8 +1065,7 @@ th{font-family:var(--mono);font-weight:500;font-size:11px;letter-spacing:.08em;t
         <div><label class="x-f" for="cCompany">Company (optional)</label><input id="cCompany" autocomplete="organization" maxlength="120"></div>
         <div><label class="x-f" for="cSize">Team size (optional)</label><input id="cSize" inputmode="numeric" maxlength="20"></div>
         <div class="full"><label class="x-f" for="cMsg">How can we help?</label><textarea id="cMsg" required maxlength="2000"></textarea></div>
-        <div style="position:absolute;left:-9999px" aria-hidden="true"><label for="cWebsite">Website</label><input id="cWebsite" tabindex="-1" autocomplete="off"></div>
-        <p class="x-err full" id="cErr" role="alert"></p>
+                <p class="x-err full" id="cErr" role="alert"></p>
         <button class="x-btn" type="submit" id="cBtn">Send message</button>
         <p class="x-ok" id="cOk" hidden></p>
       </form>
@@ -1165,7 +1166,6 @@ th{font-family:var(--mono);font-weight:500;font-size:11px;letter-spacing:.08em;t
 <input class="field" id="gRole" autocomplete="organization-title" maxlength="80">
 <label class="check"><input type="checkbox" id="gConsult"> I'd like a free 30-minute debrief of my results.</label>
 <label class="check" id="gTeamWrap" hidden><input type="checkbox" id="gTeamShare"> <span>Add my results to <b id="gTeamName"></b>'s team view. Whoever runs the team view will see my five scores, profile and work drivers. They won't see my answers.</span></label>
-<div style="position:absolute;left:-9999px" aria-hidden="true"><label for="gWebsite">Website</label><input id="gWebsite" tabindex="-1" autocomplete="off"></div>
 <p class="err" id="gErr" role="alert"></p>
 <button class="btn accent" type="submit">Unlock my full report</button>
 <p class="fine">We'll email you about your results. Phone is optional. If you add your number, you agree we may call or text you about your results or a debrief you asked for. Message and data rates may apply. Reply STOP to opt out of texts, and unsubscribe from email at any time. <a href="/privacy.html">Privacy</a></p>
@@ -1702,15 +1702,26 @@ spark_profile:key==="FLAT"?"Balanced":"The "+ARCH[key][0], spark_openness:sc.t.O
 spark_top_driver:DRIVERS[dr[0]].name, spark_second_driver:DRIVERS[dr[1]].name, spark_growth_edge:TRAITS[low].name
 }, extra||{});
 }
-async function submitLead(rec){
-if(VIEWONLY) return false;
-if($("gWebsite")&&$("gWebsite").value) return true; // honeypot
-if(HS_PORTAL.startsWith("__")) return false;
+async function postLead(rec){
 const hutk=(document.cookie.match(/(?:^|; )hubspotutk=([^;]+)/)||[])[1];
 const body={fields:Object.entries(rec).map(([name,value])=>({objectTypeId:"0-1",name,value:String(value)})),
 context:Object.assign({pageUri:location.href,pageName:document.title},hutk?{hutk}:{})};
-try{ const r=await fetch(`https://api.hsforms.com/submissions/v3/integration/submit/${HS_PORTAL}/${HS_FORM}`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body),keepalive:true}); return r.ok; }
-catch(e){ return false; }
+try{ const r=await fetch(`https://api.hsforms.com/submissions/v3/integration/submit/${HS_PORTAL}/${HS_FORM}`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body),keepalive:true}); return r.ok?"ok":"http_"+r.status; }
+catch(e){ return "network"; }
+}
+async function submitLead(rec){
+if(VIEWONLY) return false;
+let res=await postLead(rec);
+if(res!=="ok"){ await new Promise(r=>setTimeout(r,1500)); res=await postLead(rec); }
+if(res==="ok"){ track("lead_saved"); if(S.unsent){ delete S.unsent; save(); } return true; }
+track("lead_failed",{reason:res}); S.unsent=rec; save(); return false;
+}
+function leadWarning(){
+ if($("leadWarn")) return;
+ const p=document.createElement("div"); p.id="leadWarn"; p.className="lead-warn"; p.setAttribute("role","alert");
+ const sub=encodeURIComponent("My Spark Traits report"), bod=encodeURIComponent(`Hi, my details didn't save on the site. Here's my report: ${reportLink()}\n\nEmail: ${S.lead?.email||""}${S.lead?.phone?"\nPhone: "+S.lead.phone:""}${S.lead?.consult?"\nI'd like a free debrief.":""}`);
+ p.innerHTML=`<b>Your report is unlocked, but your details didn't reach us.</b> A browser setting or extension may have blocked it. So we can follow up, <a href="mailto:info@sparktraits.com?subject=${sub}&body=${bod}">send us your report by email</a>. It takes one click.`;
+ $("full").prepend(p);
 }
 $("gateForm").addEventListener("submit",async e=>{
 e.preventDefault();
@@ -1721,12 +1732,12 @@ $("gErr").textContent="";
 S.lead={name,email,phone,role:$("gRole").value.trim(),consult:$("gConsult").checked,teamShare:!!(S.team&&$("gTeamShare").checked),createdAt:new Date().toISOString(),id:S.lead?.id};
 S.unlocked=true; save(); track("gate_submit",{team_member:S.team?"yes":"no",team_share:S.lead.teamShare?"yes":"no"}); if(S.lead.consult) track("debrief_requested");
 $("rEyebrow").textContent=`${S.name}'s profile`;
-submitLead(leadRecord());
 unlockView();
 $("full").scrollIntoView({behavior:reduce?"auto":"smooth"});
+if(!(await submitLead(leadRecord()))) leadWarning();
 });
 function consultDone(){ $("consultBtn").hidden=true; const ok=$("consultOk"); ok.hidden=false; ok.textContent=`Request received. We'll reach out to ${S.lead?.email||"you"} to find a time.`; }
-$("consultBtn").addEventListener("click",()=>{ if(SAMPLE||!S.lead) return; S.lead.consult=true; save(); track("debrief_requested"); submitLead(leadRecord()); consultDone(); });
+$("consultBtn").addEventListener("click",async()=>{ if(SAMPLE||!S.lead) return; S.lead.consult=true; save(); track("debrief_requested"); consultDone(); if(!(await submitLead(leadRecord()))) leadWarning(); });
 $("retake").addEventListener("click",()=>{ S={name:S.name, last:S.last, answers:Array(ITEMS.length).fill(0), idx:0, done:false, unlocked:false, lead:null}; save(); $("lockedBlock").hidden=false; $("full").hidden=true; $("consultBtn").hidden=false; $("consultOk").hidden=true; $("resume").hidden=true; show("intro"); });
 $("saveReport").hidden=false; $("copyReport").hidden=false;
 $("saveReport").addEventListener("click",()=>{ track("report_pdf"); window.print(); });
@@ -1754,12 +1765,11 @@ if(!name){$("cErr").textContent="Add your name so we know who to reply to."; $("
 if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){$("cErr").textContent="That email doesn't look complete. Check it and try again."; $("cEmail").focus(); return;}
 if(!msg0){$("cErr").textContent="Write a short message before sending."; $("cMsg").focus(); return;}
 $("cErr").textContent=""; $("cBtn").disabled=true;
-if($("cWebsite").value){ $("cOk").hidden=false; $("cOk").textContent="Thanks. Your message is on its way."; return; }
 let ok=false;
 const hutk=(document.cookie.match(/(?:^|; )hubspotutk=([^;]+)/)||[])[1];
 try{ const r=await fetch(`https://api.hsforms.com/submissions/v3/integration/submit/${HS_PORTAL}/${HS_FORM}`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({fields:[["firstname",name],["email",email],["message",msg]].map(([n,v])=>({objectTypeId:"0-1",name:n,value:v})),context:Object.assign({pageUri:location.href,pageName:"Contact"},hutk?{hutk}:{})})}); ok=r.ok; }catch(err){}
 if(ok){ track("contact_submit"); $("contactForm").querySelectorAll("input,textarea").forEach(x=>x.value=""); $("cOk").hidden=false; $("cOk").textContent=`Thanks, ${name}. We'll reply to ${email} within one business day.`; }
-else { $("cErr").textContent="Your message didn't send. Email info@sparktraits.com instead."; }
+else { track("contact_failed"); $("cErr").innerHTML=`Your message didn't send. A browser setting or extension may have blocked it. <a href="mailto:info@sparktraits.com?subject=${encodeURIComponent("Spark Traits inquiry from "+name)}&body=${encodeURIComponent(msg)}">Send it by email instead</a>.`; }
 $("cBtn").disabled=false;
 });
 (function(){
@@ -1788,6 +1798,7 @@ c.addEventListener("click",async()=>{ try{ await navigator.clipboard.writeText(G
 m.addEventListener("click",()=>{ m.href=`mailto:?subject=${encodeURIComponent("How I work best: my Spark Traits guide")}&body=${encodeURIComponent(GUIDE_TEXT)}`; track("guide_emailed"); });
 })();
 if(VIEWONLY || (S.done && location.hash==="#results")){ results(); } else { show("intro"); showWelcome(); }
+if(!VIEWONLY && S.unsent){ submitLead(S.unsent); }
 [...document.querySelectorAll(".x-p")].forEach(el=>el.addEventListener("click",()=>{ const on=!el.classList.contains("show"); document.querySelectorAll(".x-p.show").forEach(x=>x.classList.remove("show")); el.classList.toggle("show",on); }));
 addEventListener("resize",()=>{});
 })();
